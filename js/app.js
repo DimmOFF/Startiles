@@ -14,7 +14,7 @@ import * as I from './i18n.js';
 // search engine (Chrome Search API, see goSearch): the extension has no search engines of its own and never changes the one the user has chosen.
 // [name, kind]
 const ENGINES = {
-  default:   ['Default search engine', 'web'],
+  default:   ['Web',                   'web'],
   bookmarks: ['Bookmarks',             'bookmarks'],   // not a web search: filters the bookmarks of all groups
 };
 

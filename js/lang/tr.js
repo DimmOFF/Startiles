@@ -414,9 +414,9 @@ export default {
  "Use the item's cover": "Öğenin kapağını kullan",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "Yer imleri köküne erişilemedi (tarayıcılar genellikle uzantıların oraya yazmasına izin vermez), bu yüzden “Diğer yer imleri” kullanılıyor.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "Seçilen yer imi klasörü artık yok, bu yüzden yer imleri çubuğu kullanılıyor. Gelişmiş ayarlardan başka bir tane seçin.",
- "Default search engine": "Varsayılan arama motoru",
  "Search the web": "Web'de ara",
  "Suggestions from bookmarks and history": "Yer imlerinden ve geçmişten öneriler",
  "The web search uses your browser's default search engine.": "Web araması tarayıcınızın varsayılan arama motorunu kullanır.",
  "Search in": "Şurada ara",
+ "Web": "Web",
 };

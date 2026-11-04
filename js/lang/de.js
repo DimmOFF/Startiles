@@ -433,9 +433,9 @@ export default {
  "Use the item's cover": "Cover des Objekts verwenden",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "Die Wurzel der Lesezeichen konnte nicht verwendet werden (Browser erlauben Erweiterungen dort meist kein Schreiben), daher werden „Weitere Lesezeichen“ verwendet.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "Der gewählte Lesezeichen-Ordner existiert nicht mehr, daher wird die Lesezeichenleiste verwendet. Wähle in den erweiterten Einstellungen einen anderen.",
- "Default search engine": "Standardsuchmaschine",
  "Search the web": "Im Web suchen",
  "Suggestions from bookmarks and history": "Vorschläge aus Lesezeichen und Verlauf",
  "The web search uses your browser's default search engine.": "Die Websuche verwendet die Standardsuchmaschine deines Browsers.",
  "Search in": "Suchen in",
+ "Web": "Web",
 };

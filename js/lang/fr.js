@@ -428,9 +428,9 @@ export default {
  "Use the item's cover": "Utiliser la jaquette de l'élément",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "La racine des favoris n'a pas pu être utilisée (les navigateurs n'y autorisent généralement pas l'écriture aux extensions), « Autres favoris » est donc utilisé.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "Le dossier de favoris choisi n'existe plus, la barre de favoris est donc utilisée. Choisissez-en un autre dans les paramètres avancés.",
- "Default search engine": "Moteur de recherche par défaut",
  "Search the web": "Rechercher sur le Web",
  "Suggestions from bookmarks and history": "Suggestions issues des favoris et de l'historique",
  "The web search uses your browser's default search engine.": "La recherche web utilise le moteur de recherche par défaut de votre navigateur.",
  "Search in": "Rechercher dans",
+ "Web": "Web",
 };

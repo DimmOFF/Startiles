@@ -454,9 +454,9 @@ export default {
  "Use the item's cover": "Użyj okładki elementu",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "Nie można było użyć korzenia zakładek (przeglądarki zwykle nie pozwalają rozszerzeniom tam zapisywać), dlatego używany jest folder „Inne zakładki”.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "Wybrany folder zakładek już nie istnieje, dlatego używany jest pasek zakładek. Wybierz inny w ustawieniach zaawansowanych.",
- "Default search engine": "Domyślna wyszukiwarka",
  "Search the web": "Szukaj w internecie",
  "Suggestions from bookmarks and history": "Podpowiedzi z zakładek i historii",
  "The web search uses your browser's default search engine.": "Wyszukiwanie w internecie korzysta z domyślnej wyszukiwarki przeglądarki.",
  "Search in": "Szukaj w",
+ "Web": "Internet",
 };

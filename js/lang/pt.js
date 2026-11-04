@@ -444,9 +444,9 @@ export default {
  "Use the item's cover": "Usar a capa do item",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "Não foi possível usar a raiz dos favoritos (os navegadores geralmente não permitem que extensões gravem nela), então “Outros favoritos” é usado.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "A pasta de favoritos escolhida não existe mais, então a barra de favoritos é usada. Escolha outra em Configurações avançadas.",
- "Default search engine": "Mecanismo de busca padrão",
  "Search the web": "Pesquisar na web",
  "Suggestions from bookmarks and history": "Sugestões de favoritos e histórico",
  "The web search uses your browser's default search engine.": "A pesquisa na web usa o mecanismo de busca padrão do seu navegador.",
  "Search in": "Pesquisar em",
+ "Web": "Web",
 };

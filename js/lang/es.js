@@ -436,9 +436,9 @@ export default {
  "Use the item's cover": "Usar la portada del elemento",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "No se pudo usar la raíz de los marcadores (los navegadores suelen impedir que las extensiones escriban allí), así que se usa «Otros marcadores».",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "La carpeta de marcadores elegida ya no existe, así que se usa la barra de marcadores. Elige otra en Configuración avanzada.",
- "Default search engine": "Buscador predeterminado",
  "Search the web": "Buscar en la web",
  "Suggestions from bookmarks and history": "Sugerencias de marcadores e historial",
  "The web search uses your browser's default search engine.": "La búsqueda web usa el buscador predeterminado de tu navegador.",
  "Search in": "Buscar en",
+ "Web": "Web",
 };

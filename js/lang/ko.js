@@ -414,9 +414,9 @@ export default {
  "Use the item's cover": "항목의 커버 사용",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "북마크 루트를 사용할 수 없어(브라우저는 보통 확장 프로그램이 그곳에 쓰지 못하게 합니다) “기타 북마크”를 사용합니다.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "선택한 북마크 폴더가 더 이상 없어 북마크바를 사용합니다. 고급 설정에서 다른 폴더를 선택하세요.",
- "Default search engine": "기본 검색엔진",
  "Search the web": "웹 검색",
  "Suggestions from bookmarks and history": "북마크 및 방문 기록에서 추천",
  "The web search uses your browser's default search engine.": "웹 검색은 브라우저의 기본 검색엔진을 사용합니다.",
  "Search in": "검색 위치",
+ "Web": "웹",
 };

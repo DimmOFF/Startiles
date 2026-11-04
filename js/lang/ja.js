@@ -414,9 +414,9 @@ export default {
  "Use the item's cover": "アイテムのカバーを使用",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "ブックマークのルートを使用できませんでした（ブラウザーは通常、拡張機能がそこに書き込むことを許可しません）。代わりに「その他のブックマーク」を使用します。",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "選択したブックマークフォルダはもう存在しないため、ブックマークバーを使用します。詳細設定で別のフォルダを選択してください。",
- "Default search engine": "既定の検索エンジン",
  "Search the web": "ウェブを検索",
  "Suggestions from bookmarks and history": "ブックマークと履歴からの候補",
  "The web search uses your browser's default search engine.": "ウェブ検索にはブラウザの既定の検索エンジンが使われます。",
  "Search in": "検索対象",
+ "Web": "ウェブ",
 };

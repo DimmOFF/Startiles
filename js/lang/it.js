@@ -444,9 +444,9 @@ export default {
  "Use the item's cover": "Usa la copertina dell'elemento",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "Non è stato possibile usare la radice dei segnalibri (i browser di solito non permettono alle estensioni di scrivervi), quindi viene usata “Altri segnalibri”.",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "La cartella di segnalibri scelta non esiste più, quindi viene usata la barra dei segnalibri. Scegline un'altra nelle Impostazioni avanzate.",
- "Default search engine": "Motore di ricerca predefinito",
  "Search the web": "Cerca sul web",
  "Suggestions from bookmarks and history": "Suggerimenti da segnalibri e cronologia",
  "The web search uses your browser's default search engine.": "La ricerca sul web usa il motore di ricerca predefinito del browser.",
  "Search in": "Cerca in",
+ "Web": "Web",
 };

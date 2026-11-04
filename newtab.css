@@ -229,6 +229,7 @@ dialog.wide[open]{display:flex;flex-direction:column}
 .dd-btn{width:100%;display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left}
 .dd-btn:hover{border-color:var(--accent)}
 .dd-btn .caret{margin-left:auto;opacity:.6}
+.dd-btn > span:not(.caret):not(.bm-ico){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dd-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--field);border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:4px;max-height:300px;overflow:auto}
 .dd-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:0;background:none;border-radius:6px;cursor:pointer;text-align:left}
 .dd-item:hover,.dd-item.on{background:var(--accent-soft)}

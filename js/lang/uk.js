@@ -453,9 +453,9 @@ export default {
  "Use the item's cover": "Використовувати обкладинку об'єкта",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "Корінь закладок використати не вдалося (браузери зазвичай не дозволяють розширенням записувати туди), тому використовується «Інші закладки».",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "Вибраної папки закладок більше не існує, тому використовується панель закладок. Виберіть іншу в розширених налаштуваннях.",
- "Default search engine": "Пошукова система за замовчуванням",
  "Search the web": "Пошук в інтернеті",
  "Suggestions from bookmarks and history": "Підказки із закладок та історії",
  "The web search uses your browser's default search engine.": "Пошук в інтернеті використовує пошукову систему браузера за замовчуванням.",
  "Search in": "Шукати в",
+ "Web": "Інтернет",
 };

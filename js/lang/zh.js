@@ -414,9 +414,9 @@ export default {
  "Use the item's cover": "使用项目的封面",
  "The bookmarks root could not be used (browsers usually do not let extensions write there), so \"Other bookmarks\" is used.": "无法使用书签根目录（浏览器通常不允许扩展程序写入），因此改用“其他书签”。",
  "The chosen bookmarks folder no longer exists, so the Bookmarks bar is used. Choose another one in Advanced Settings.": "所选的书签文件夹已不存在，因此改用书签栏。请在高级设置中选择其他文件夹。",
- "Default search engine": "默认搜索引擎",
  "Search the web": "搜索网页",
  "Suggestions from bookmarks and history": "来自书签和历史记录的建议",
  "The web search uses your browser's default search engine.": "网页搜索使用浏览器的默认搜索引擎。",
  "Search in": "搜索范围",
+ "Web": "网页",
 };
