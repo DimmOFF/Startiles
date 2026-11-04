@@ -9,7 +9,7 @@ ZWEI MODI, EIN KLICK ZUM UMSCHALTEN
 • Lesezeichen-Modus: Zeige deine eigenen Lesezeichen (die Lesezeichenleiste oder einen beliebigen Ordner deiner Wahl) als visuelle Kachelübersicht. Ordner der obersten Ebene werden zu Gruppen, verschachtelte Ordner öffnen sich als flüssig animierte Fenster, und nichts wird kopiert oder in der Erweiterung eingeschlossen. Wenn du hier eine Kachel umbenennst, verschiebst oder löschst, ändert sich dein echtes Lesezeichen; der Speed-Dial-Modus dagegen lässt deine eigenen Lesezeichen unberührt.
 
 JEDES LESEZEICHEN SOFORT FINDEN
-Wähle „Lesezeichen“ als Suchmaschine, und die Kacheln aller Gruppen und Ordner werden schon während der Eingabe nach Titel oder Adresse gefiltert. Mit Enter öffnest du den ersten Treffer, mit Esc löschst du die Eingabe. Lieber im Web suchen? Nutze deine bevorzugten Suchmaschinen direkt auf dem neuen Tab, auf Wunsch mit Vorschlägen. Wenn du eine Adresse eingibst oder einfügst, wird sie direkt geöffnet.
+Stelle das Suchfeld auf „Lesezeichen“, und die Kacheln aller Gruppen und Ordner werden schon während der Eingabe nach Titel oder Adresse gefiltert. Mit Enter öffnest du den ersten Treffer, mit Esc löschst du die Eingabe. Lieber im Web suchen? Dann wird die Standardsuchmaschine deines Browsers verwendet. Wenn du eine Adresse eingibst oder einfügst, wird sie direkt geöffnet.
 
 ALLES, WAS DU BRAUCHST
 • Gruppenleiste, Ordner und verschachtelte Ordner.
@@ -27,7 +27,7 @@ ALLES, WAS DU BRAUCHST
 DEINE DATEN BLEIBEN DEINE
 Kacheln sind ganz normale Browser-Lesezeichen und folgen daher der Lesezeichen-Synchronisierung deines Browsers, falls du sie nutzt. Kein Konto, keine Werbung. Startiles hat keine eigenen Server und sendet keine Analysedaten.
 
-Zum Erstellen von Miniaturen kontaktiert die Erweiterung nur das, was eine Kachel braucht: Icon-Dienste, die von dir hinzugefügten Websites (um deren Symbol und Vorschaubild zu lesen), die Dienste der Seiten, deren Cover angezeigt werden (zum Beispiel YouTube), und die von dir gewählte Suchmaschine. Online-Screenshot-Dienste sind standardmäßig deaktiviert und werden nur verwendet, wenn du einen aktivierst. Die optionale Online-Logosuche (Wikidata und Wikimedia Commons) läuft nur, wenn du ihre Schaltfläche drückst. Symbol- und Vorschau-Abfragen sowie Suchvorschläge kannst du in den erweiterten Einstellungen abschalten.
+Zum Erstellen von Miniaturen kontaktiert die Erweiterung nur das, was eine Kachel braucht: Icon-Dienste, die von dir hinzugefügten Websites (um deren Symbol und Vorschaubild zu lesen) und die Dienste der Seiten, deren Cover angezeigt werden (zum Beispiel YouTube). Online-Screenshot-Dienste sind standardmäßig deaktiviert und werden nur verwendet, wenn du einen aktivierst. Die optionale Online-Logosuche (Wikidata und Wikimedia Commons) läuft nur, wenn du ihre Schaltfläche drückst. Symbol- und Vorschau-Abfragen kannst du in den erweiterten Einstellungen abschalten.
 
 LOS GEHT’S
 Öffne einen neuen Tab. Beim ersten Start fragt Startiles, wie du arbeiten möchtest: Speed Dials (eigener Ordner, deine Lesezeichen bleiben unberührt) oder Lesezeichen (wähle einen beliebigen Lesezeichenordner, die Suche wird sofort auf „Lesezeichen“ gestellt). Du kannst das jederzeit in den erweiterten Einstellungen ändern. Klicke auf „+ Verknüpfung“, um eine Seite hinzuzufügen.

@@ -9,7 +9,7 @@ DOIS MODOS, UM CLIQUE PARA ALTERNAR
 • Modo Favoritos: mostre seus próprios favoritos (a barra de favoritos ou qualquer pasta que você escolher) como um painel visual de blocos. As pastas de nível superior viram grupos, as pastas aninhadas se abrem como janelas animadas e fluidas, e nada é copiado nem trancado dentro da extensão. Renomear, mover ou excluir um bloco aqui altera o seu favorito de verdade, enquanto o modo Speed Dial não mexe nos seus próprios favoritos.
 
 ENCONTRE QUALQUER FAVORITO NA HORA
-Escolha «Favoritos» como mecanismo de busca e os blocos de todos os grupos e pastas são filtrados enquanto você digita, por título ou por endereço. Pressione Enter para abrir o primeiro resultado e Esc para limpar. Prefere a web? Use seus mecanismos de busca favoritos diretamente na nova guia, com sugestões opcionais. Digitar ou colar um endereço o abre diretamente.
+Mude o campo de busca para «Favoritos» e os blocos de todos os grupos e pastas são filtrados enquanto você digita, por título ou por endereço. Pressione Enter para abrir o primeiro resultado e Esc para limpar. Prefere a web? É usado o mecanismo de busca padrão do seu navegador. Digitar ou colar um endereço o abre diretamente.
 
 TUDO DE QUE VOCÊ PRECISA
 • Barra de grupos, pastas e pastas aninhadas.
@@ -27,7 +27,7 @@ TUDO DE QUE VOCÊ PRECISA
 SEUS DADOS CONTINUAM SEUS
 Os blocos são favoritos comuns do navegador, então acompanham a sincronização de favoritos do seu navegador, se você a usa. Sem conta, sem anúncios. O Startiles não tem servidores próprios e não envia análises.
 
-Para criar as miniaturas, ele só entra em contato com o que um bloco precisa: serviços de ícones, os sites que você adiciona (para ler o ícone e a imagem de prévia), os serviços dos sites cujas capas ele mostra (por exemplo, o YouTube) e o mecanismo de busca que você escolher. Os serviços online de captura de tela vêm desativados por padrão e só são usados se você ativar um. A busca online de logotipos, opcional (Wikidata e Wikimedia Commons), só é executada quando você pressiona o botão correspondente. Você pode desativar a busca de ícones e prévias e as sugestões de pesquisa em Configurações avançadas.
+Para criar as miniaturas, ele só entra em contato com o que um bloco precisa: serviços de ícones, os sites que você adiciona (para ler o ícone e a imagem de prévia) e os serviços dos sites cujas capas ele mostra (por exemplo, o YouTube). Os serviços online de captura de tela vêm desativados por padrão e só são usados se você ativar um. A busca online de logotipos, opcional (Wikidata e Wikimedia Commons), só é executada quando você pressiona o botão correspondente. Você pode desativar a busca de ícones e prévias em Configurações avançadas.
 
 COMECE AGORA
 Abra uma nova guia. Na primeira inicialização, o Startiles pergunta como você quer trabalhar: Speed Dials (pasta própria, seus favoritos ficam intactos) ou Favoritos (escolha qualquer pasta de favoritos e a busca é definida como Favoritos na hora). Você pode mudar isso a qualquer momento em Configurações avançadas. Clique em «+ Atalho» para adicionar um site.

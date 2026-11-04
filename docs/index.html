@@ -1,40 +1,219 @@
-<!doctype html>
-<html lang="en" data-l="en" data-md="mdIndex"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Startiles - Speed Dial X Bookmarks Tiles</title><meta name="description" content="Startiles: a Speed Dial new tab for Chromium browsers. Your dials are stored as ordinary bookmarks.">
-<meta name="color-scheme" content="light dark"><style>
-:root{--bg:#f4f5f9;--card:#fff;--fg:#1d1d24;--muted:#6a6a78;--line:#dcdce4;--accent:#5560e8;--on:#fff;--field:#f1f2f7}
-@media (prefers-color-scheme:dark){:root{--bg:#17171c;--card:#222229;--fg:#ececf1;--muted:#9a9aa8;--line:#34343e;--accent:#7b83f5;--on:#fff;--field:#1b1b21}}
-.lang select{border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--fg);padding:5px 8px;font:inherit;font-size:13px;cursor:pointer;max-width:100%}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.brand{font-weight:700;font-size:18px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--on);font-size:15px}
-h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:18px;margin:0 0 12px}
-p{margin:0 0 12px}.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-a.btn,button.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--fg);text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
-a.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
-a.btn:hover,button.btn:hover{filter:brightness(1.08)}
-.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:var(--field);color:var(--fg);border-radius:9px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.net{display:none;grid-template-columns:168px 1fr;gap:20px;align-items:center}.net.on{display:grid}
-.qr{width:168px;height:168px;background:#fff;color:#111;border-radius:12px;padding:8px}.qr svg{width:100%;height:100%;display:block}
-code.addr{display:block;word-break:break-all;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:6px 0 10px;user-select:all}
-.warn{font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin-top:14px}
-ul{padding-left:20px;margin:0 0 12px}li{margin:3px 0}
-a{color:var(--accent)}
-footer{margin-top:28px;font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
-@media (max-width:560px){.net.on{grid-template-columns:1fr;justify-items:center;text-align:left}.net .info{width:100%}h1{font-size:24px}}
-</style></head><body><main>
-<header><a class="brand" href="https://dimmoff.github.io/Startiles/"><span class="logo">&#9638;</span>Startiles</a>
-<div class="lang"><select id="lang" aria-label="Language"></select></div></header>
-<h1>Startiles</h1>
-<p class="muted"><span data-i="intro">A Speed Dial new tab for Chromium browsers: groups, thumbnail tiles, folders, themes and search. Your dials are stored as ordinary bookmarks.</span></p>
-<section class="card"><div class="btns"><a class="btn primary" href="https://chromewebstore.google.com/detail/startiles-speed-dial-x-bo/pjnkboombbeajiakdfghhpgonlcliknm" rel="noopener"><span data-i="chrome">Add to Chrome</span></a><a class="btn" href="https://github.com/DimmOFF/Startiles">GitHub</a><a class="btn" href="https://dimmoff.github.io/Startiles/donate/"><span data-i="supportBtn">Support the project</span></a><a class="btn" href="https://dimmoff.github.io/Startiles/privacy/"><span data-i="priv">Privacy policy</span></a></div></section>
-<footer><a href="https://github.com/DimmOFF/Startiles">GitHub</a><a href="https://dimmoff.github.io/Startiles/privacy/"><span data-i="priv">Privacy policy</span></a></footer>
-</main><script src="i18n.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startiles: a speed dial new tab built on your bookmarks</title>
+<meta name="description" content="Startiles turns your Chrome bookmarks into a visual new tab: groups, folders, covers and previews, instant bookmark search, themes. No account, no ads.">
+<meta property="og:title" content="Startiles: a speed dial new tab built on your bookmarks">
+<meta property="og:description" content="Groups, folders, thumbnails, instant bookmark search and themes. Your tiles are ordinary bookmarks.">
+<meta property="og:image" content="img/promo-marquee-1400x560.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' rx='4' fill='%235b6cff'/%3E%3Crect x='18' width='14' height='14' rx='4' fill='%2338bdf8'/%3E%3Crect y='18' width='14' height='14' rx='4' fill='%2338bdf8'/%3E%3Crect x='18' y='18' width='14' height='14' rx='4' fill='%235b6cff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d1322;--bg2:#141c30;--card:#18213a;--line:#27324f;--tx:#e8edfb;--mu:#93a0c4;--ac:#38bdf8;--ac2:#5b6cff;--on:#05121c;--r:18px;--tile:#202b4a}
+[data-theme=dark]{--bg:#161616;--bg2:#1e1e1e;--card:#242424;--line:#343434;--tx:#eee;--mu:#a2a2a2;--ac:#6ee7a0;--ac2:#4ba3ff;--on:#07140d;--tile:#2d2d2d}
+[data-theme=light]{--bg:#f5f6fa;--bg2:#ebedf4;--card:#fff;--line:#d9dcea;--tx:#1b2033;--mu:#5e6683;--ac:#3b5bff;--ac2:#8a4bff;--on:#fff;--tile:#e4e8f6}
+[data-theme=sand]{--bg:#f3ead9;--bg2:#eadfca;--card:#fbf5e8;--line:#dccfb3;--tx:#3a2c1e;--mu:#7d6a52;--ac:#c4552d;--ac2:#e0933a;--on:#fff8ef;--tile:#e6d8bb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 ui-rounded,"SF Pro Rounded","Segoe UI Variable",system-ui,sans-serif;transition:background .5s,color .5s}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:750}h3{font-size:1.15rem}
+p{margin:0}.mu{color:var(--mu)}
+section{padding:84px 0}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:22px;height:62px}
+nav b{display:flex;align-items:center;gap:9px;font-size:1.1rem}nav .l{margin-left:auto;display:flex;gap:20px;font-size:.93rem;color:var(--mu)}
+nav .l a{text-decoration:none}nav .l a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:650;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font:inherit;font-weight:650}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);border:0}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+/* hero */
+.hero{padding:70px 0 40px}.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.15rem;color:var(--mu);margin:20px 0 28px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--mu);font-size:.9rem}
+.facts span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:8px}
+.board{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 30px 80px -30px #0008;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.bar{display:flex;gap:6px;margin-bottom:12px}.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.grp{display:flex;gap:8px;margin-bottom:12px;font-size:.82rem}.grp span{padding:4px 12px;border-radius:99px;background:var(--card);color:var(--mu)}.grp .on{background:var(--ac);color:var(--on);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.t{aspect-ratio:1.34;border-radius:12px;background:var(--tile);display:grid;place-items:center;font-weight:800;font-size:1.5rem;cursor:pointer;position:relative;transition:transform .2s,filter .35s,opacity .35s;user-select:none;border:0;color:var(--tx);font-family:inherit}
+.t:hover{transform:translateY(-3px)}.t small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:.62rem;font-weight:600;color:var(--mu)}
+.t.go{opacity:0;filter:blur(8px);transform:scale(.8)}
+.hint{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.82rem;color:var(--mu)}
+.chips{display:flex;gap:6px}.chips button{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.chips button[aria-pressed=true]{border-color:var(--tx)}
+/* sections */
+.alt{background:var(--bg2)}.head{max-width:40em;margin-bottom:44px}.head p{margin-top:14px;color:var(--mu)}
+.row{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;margin-top:70px}.row.rev>:first-child{order:2}
+.row h3{font-size:1.6rem;margin-bottom:12px}.row p{color:var(--mu)}.row ul{margin:14px 0 0;padding-left:1.1em;color:var(--mu)}.row li{margin:4px 0}
+.shot{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:0 24px 60px -30px #0007}
+.ph{aspect-ratio:16/10;display:grid;place-content:center;gap:6px;text-align:center;padding:18px;color:var(--mu);font-size:.9rem;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px)}
+.ph b{color:var(--tx)}.ph code{font-size:.8rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}.mode h3{margin-bottom:10px}.mode p{color:var(--mu)}
+.mode ul{margin:14px 0 0;padding-left:1.1em}.mode li{margin:5px 0;color:var(--mu)}
+.seg{display:inline-flex;position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:22px}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--mu);font:inherit;font-weight:650;padding:8px 16px;cursor:pointer}
+.seg button[aria-pressed=true]{color:var(--on)}.seg i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));transition:transform .3s cubic-bezier(.4,0,.2,1),width .3s}
+.video{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--card);display:grid;place-items:center}
+.video button{width:84px;height:84px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 var(--ac);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px #0000}}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .cap{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--mu);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}.c h3{margin-bottom:6px}.c p{color:var(--mu);font-size:.95rem}
+.c svg{width:26px;height:26px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--card);border-radius:var(--r);overflow:hidden}
+td,th{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mu);font-weight:600}tr:last-child td{border:0}td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:650}details p{margin-top:10px;color:var(--mu)}
+.band{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);border-radius:26px;padding:54px 40px;text-align:center}
+.band .btn{background:var(--on);color:var(--tx);border:0;margin-top:22px}
+footer{padding:44px 0;border-top:1px solid var(--line);color:var(--mu);font-size:.92rem}footer .w{display:flex;gap:22px;flex-wrap:wrap;align-items:center}footer a{text-decoration:none}footer a:hover{color:var(--tx)}footer .r{margin-left:auto}
+@media(max-width:860px){.hero .w,.row,.modes,.grid{grid-template-columns:1fr}.row.rev>:first-child{order:0}nav .l a:not(.btn){display:none}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <b><svg width="26" height="26" viewBox="0 0 32 32"><rect width="14" height="14" rx="4" fill="var(--ac2)"/><rect x="18" width="14" height="14" rx="4" fill="var(--ac)"/><rect y="18" width="14" height="14" rx="4" fill="var(--ac)"/><rect x="18" y="18" width="14" height="14" rx="4" fill="var(--ac2)"/></svg>Startiles</b>
+  <div class="l"><a href="#modes">Two modes</a><a href="#features">Features</a><a href="#themes">Themes</a><a href="#video">Video</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+  <a class="btn p" style="padding:7px 16px" href="https://chromewebstore.google.com/detail/startiles-speed-dial-x-bo/pjnkboombbeajiakdfghhpgonlcliknm">Add to Chrome</a></div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <h1>Your bookmarks, as a start page you want to open.</h1>
+    <p class="lead">Startiles replaces the new tab with a board of tiles: groups, folders, covers and previews, instant bookmark search. Every tile is an ordinary bookmark, so nothing is locked inside the extension.</p>
+    <div class="cta"><a class="btn p" href="https://chromewebstore.google.com/detail/startiles-speed-dial-x-bo/pjnkboombbeajiakdfghhpgonlcliknm">Add to Chrome</a><a class="btn" href="#features">See what it does</a></div>
+    <div class="facts"><span>No account</span><span>No ads</span><span>Open source (MIT)</span><span>Chrome, Edge, Brave, Vivaldi, Opera</span></div>
+  </div>
+  <div class="board" aria-label="Live demo">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="grp"><span class="on">Daily</span><span>Work</span><span>Read later</span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="hint"><span id="hint">Click a tile to delete it</span><span class="chips" id="chips" role="group" aria-label="Page theme"></span></div>
+  </div>
+</div></header>
+
+<section style="padding:30px 0 10px"><div class="w"><div class="shot"><img src="img/screenshot-midnight.png" width="1280" height="800" alt="Startiles on a new tab, Midnight theme" onerror="ph(this)"></div></div></section>
+
+<section id="modes"><div class="w">
+  <div class="head"><h2>Two modes, one click to switch</h2><p>Keep a separate dial of your favorites, or turn the bookmarks you already have into the board.</p></div>
+  <div class="seg" id="seg" role="group" aria-label="Mode"><i></i><button aria-pressed="true" data-m="0">Speed Dials</button><button aria-pressed="false" data-m="1">Bookmarks</button></div>
+  <div class="modes">
+    <div class="mode" id="m0"><h3>Speed Dials</h3><p>Your favorites live as tiles in their own folder, <i>Startiles Speed Dial</i>, arranged in groups.</p><ul><li>Your own bookmarks are never touched</li><li>The search field uses the web engine you picked</li></ul></div>
+    <div class="mode" id="m1"><h3>Bookmarks</h3><p>Show the Bookmarks bar or any folder you choose. Top-level folders become groups, nested folders open as animated windows.</p><ul><li>Renaming, moving or deleting a tile changes the real bookmark</li><li>Search is set to Bookmarks right away</li></ul></div>
+  </div>
+  <div class="shot" style="max-width:520px;margin-top:26px"><img src="img/welcome.png" alt="The first-run window: choose Speed Dials or Bookmarks" onerror="ph(this)"></div>
+</div></section>
+
+<section id="features" class="alt"><div class="w">
+  <div class="head"><h2>Everything on one board</h2><p>The tiles, folders and search you expect from a speed dial, plus the details that make it comfortable every day.</p></div>
+
+  <div class="row"><div><h3>Groups and folders that open like windows</h3><p>Switch groups and the tiles swipe in. Folders grow out of their tile, can hold more folders, and collapse back.</p><ul><li>Drag a tile onto another one to make a folder</li><li>Drop on a group tab to move it there</li><li>Back with Backspace, Esc or the mouse Back button</li></ul></div>
+    <div class="shot"><img src="img/folder.png" alt="An open folder" onerror="ph(this)"></div></div>
+
+  <div class="row rev"><div><h3>Find any bookmark while you type</h3><p>Switch the search field to Bookmarks and the tiles of every group and folder are filtered by title or address. Enter opens the first match, Esc clears.</p><ul><li>Or search the web: it uses your browser&#39;s default search engine</li><li>A pasted address opens directly</li></ul></div>
+    <div class="shot"><img src="img/search.png" alt="Bookmark search filtering all groups" onerror="ph(this)"></div></div>
+
+  <div class="row"><div><h3>Thumbnails, your way</h3><p>Every tile can show whatever suits it best.</p><ul><li>Icon, with a picker when a site has several sizes</li><li>Logo, a wide logo found on the site itself</li><li>Pageview, a screenshot taken when you visit, or the page image</li><li>Card, the item's own cover: a video, movie, game, book or product</li><li>Your own image or file, with Fill, Fit inside or blurred background</li></ul></div>
+    <div class="shot"><img src="img/thumbnails.png" alt="Icon, Logo, Pageview and Card thumbnails side by side" onerror="ph(this)"></div></div>
+
+  <div class="row rev"><div><h3>Select many, change once, undo anything</h3><p>Long-press a tile to start selecting. Move, open or delete the selection, or change the title style, thumbnail mode and cover fit of all of it in one window. Deleted something by mistake? Ctrl+Z brings it back, folders included.</p></div>
+    <div class="shot"><img src="img/batch.png" alt="Batch modify window with the undo bar" onerror="ph(this)"></div></div>
+
+  <div class="row"><div><h3>Seven ways to say goodbye</h3><p>Fade and shrink, Pop, Dissolve, TV off, Shatter, Disintegrate and Poof, each with a live preview. The neighbours then slide into the free place. Try it on the board at the top of this page.</p></div>
+    <div class="shot"><img src="img/delete.png" alt="The Disintegrate deletion animation" onerror="ph(this)"></div></div>
+</div></section>
+
+<section id="themes"><div class="w">
+  <div class="head"><h2>Four themes and your own</h2><p>Auto follows your browser; Light, Dark, Midnight and Sand are built in, and every colour can be edited into a theme of your own. Use the dots on the board at the top, the whole page changes with them.</p></div>
+  <div class="modes"><div class="shot"><img id="themeimg" src="img/theme-midnight.png" width="800" height="500" alt="The selected theme" onerror="ph(this)"></div>
+  <div class="shot"><img src="img/settings-theme.png" width="932" height="712" alt="The theme editor in Advanced Settings" onerror="ph(this)"></div></div>
+</div></section>
+
+<section id="video" class="alt"><div class="w">
+  <div class="head"><h2>See it in about a minute</h2></div>
+  <div class="video" id="vid" data-youtube="" data-file="">
+    <button aria-label="Play the video"><svg width="30" height="30" viewBox="0 0 24 24" fill="var(--on)"><path d="M8 5v14l11-7z"/></svg></button>
+    <span class="cap" id="vcap">Video coming soon</span>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><h2>And the rest</h2></div>
+  <div class="grid">
+    <div class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg><h3>13 languages</h3><p>English, German, Spanish, French, Russian, Ukrainian, Portuguese (Brazil), Polish, Italian, Turkish, Japanese, Chinese and Korean. It follows your browser.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg><h3>Full keyboard control</h3><p>Move over groups and tiles with the arrow keys, open folders, and give Startiles its own shortcut in any tab.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2S13 17 14.5 17H17a4 4 0 0 0 4-4 9 9 0 0 0-9-10z"/></svg><h3>Themes and layout</h3><p>Auto, Light, Dark, Midnight, Sand, or your own. Tile size, ratio, corners, gaps, columns and offsets are all adjustable.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><h3>Backup and import</h3><p>Export settings, themes and tiles. Import also reads HTML bookmark files and exports of other speed dial extensions.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-5l2 2M19 12a7 7 0 0 1-12 5l-2-2M19 4v5h-5M5 20v-5h5"/></svg><h3>Icons that stay fresh</h3><p>Hi-res icons and previews refresh by themselves, once a month by default. You choose how often, or switch it off.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><h3>Calm when you need it</h3><p>Animations follow your system's reduce-motion setting, and each one has its own switch.</p></div>
+  </div>
+</div></section>
+
+<section id="privacy"><div class="w">
+  <div class="head"><h2>Your data stays yours</h2><p>Startiles has no servers and sends no analytics. Tiles are bookmarks, so they sync the way your browser already syncs them. These are the permissions it asks for, and why.</p></div>
+  <div class="scroll"><table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td>bookmarks</td><td>The tiles are bookmarks.</td></tr>
+    <tr><td>storage, unlimitedStorage</td><td>Settings, thumbnails, screenshots and the icon cache.</td></tr>
+    <tr><td>favicon</td><td>The browser's own icon cache.</td></tr>
+    <tr><td>history</td><td>Address suggestions in the Add dialog.</td></tr>
+    <tr><td>search</td><td>Runs a web search typed in the search field with your browser's default search engine.</td></tr>
+    <tr><td>tabs and all sites</td><td>Pageview screenshots for tiles set to Pageview, and reading page headers to find the best icon and image.</td></tr>
+  </table></div>
+  <p class="mu" style="margin-top:16px">Online screenshot services are off by default. Icon and preview lookups can be switched off in Advanced Settings.</p>
+</div></section>
+
+<section id="faq" class="alt"><div class="w">
+  <div class="head"><h2>Questions</h2></div>
+  <details><summary>Will it change my bookmarks?</summary><p>Not in Speed Dials mode: tiles live in their own folder. In Bookmarks mode, renaming, moving or deleting a tile changes the real bookmark, and Undo is there if you slip.</p></details>
+  <details><summary>Which browsers work?</summary><p>Chromium-based ones: Chrome, Edge, Brave, Vivaldi and Opera. Opera does not let extensions replace its start page, so there Startiles opens in its place.</p></details>
+  <details><summary>Is there cloud sync?</summary><p>Startiles has no cloud of its own. Your tiles follow your browser's bookmark sync, and Export / Import moves settings and themes between browsers.</p></details>
+  <details><summary>Does it cost anything?</summary><p>No. It is free and open source under the MIT license. If you like it, you can support the project with a donation.</p></details>
+</div></section>
+
+<section><div class="w"><div class="band">
+  <h2>Open a new tab and try it</h2><p style="margin-top:12px;opacity:.85">Free, no account, one click to install.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/startiles-speed-dial-x-bo/pjnkboombbeajiakdfghhpgonlcliknm">Add to Chrome</a>
+</div></div></section>
+
+<footer><div class="w"><span>Startiles, MIT license</span>
+  <a href="https://github.com/DimmOFF/Startiles">GitHub</a><a href="https://github.com/DimmOFF/Startiles/issues">Issues</a><a href="https://github.com/DimmOFF/Startiles/releases">Releases</a><a href="privacy/">Privacy policy</a>
+  <a class="r" href="donate/">Support the project</a></div></footer>
+
+<script>
+// a screenshot that is not in img/ yet becomes a labelled placeholder
+function ph(i){const d=document.createElement('div');d.className='ph';d.innerHTML='<b>'+i.alt+'</b><code>'+i.getAttribute('src')+'</code>';i.replaceWith(d)}
+// live board: click a tile to dissolve it, the others slide into the free place
+const TL=[['Mail','M'],['Maps','G'],['Notes','N'],['News','R'],['Video','Y'],['Music','♪'],['Code','</>'],['Wiki','W']];
+const tiles=document.getElementById('tiles'),hint=document.getElementById('hint');
+function fill(){tiles.innerHTML='';TL.forEach(([n,l])=>{const b=document.createElement('button');b.className='t';b.innerHTML=l+'<small>'+n+'</small>';b.onclick=()=>del(b);tiles.append(b)});hint.textContent='Click a tile to delete it'}
+function del(b){if(b.classList.contains('go'))return;const rest=[...tiles.children].filter(t=>t!==b&&!t.classList.contains('go'));const was=rest.map(t=>t.getBoundingClientRect());
+  b.classList.add('go');setTimeout(()=>{b.remove();rest.forEach((t,i)=>{const n=t.getBoundingClientRect();t.animate([{transform:`translate(${was[i].left-n.left}px,${was[i].top-n.top}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})});
+    if(!tiles.children.length){hint.innerHTML='<button class="btn" style="padding:4px 12px" id="again">Bring them back</button>';document.getElementById('again').onclick=fill}},330)}
+fill();
+// theme chips re-theme the whole page
+const TH={midnight:'#38bdf8',dark:'#6ee7a0',light:'#3b5bff',sand:'#c4552d'},chips=document.getElementById('chips');
+function setTheme(t){document.documentElement.dataset.theme=t;const ti=document.getElementById('themeimg');if(ti&&ti.tagName=='IMG')ti.src='img/theme-'+t+'.png';[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===t))}
+for(const t in TH){const c=document.createElement('button');c.dataset.t=t;c.title=t[0].toUpperCase()+t.slice(1);c.setAttribute('aria-label',c.title+' theme');c.style.background=TH[t];c.onclick=()=>setTheme(t);chips.append(c)}
+setTheme('midnight');
+// mode switch
+const seg=document.getElementById('seg'),bs=[...seg.querySelectorAll('button')],knob=seg.querySelector('i');
+function mode(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));knob.style.width=bs[i].offsetWidth+'px';knob.style.transform='translateX('+(bs[i].offsetLeft-4)+'px)';
+  [0,1].forEach(k=>document.getElementById('m'+k).style.opacity=k===i?1:.45)}
+bs.forEach((b,i)=>b.onclick=()=>mode(i));addEventListener('load',()=>mode(0));addEventListener('resize',()=>mode(bs.findIndex(b=>b.getAttribute('aria-pressed')=='true')));
+// video: set data-youtube (video id) or data-file (path to an mp4) on #vid; nothing loads before the click
+const v=document.getElementById('vid'),yt=v.dataset.youtube,fl=v.dataset.file;
+if(yt||fl){document.getElementById('vcap').textContent='Watch the presentation'}
+v.querySelector('button').onclick=()=>{if(!yt&&!fl)return;v.innerHTML=yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1" allow="autoplay;fullscreen" allowfullscreen title="Startiles presentation"></iframe>':'<video src="'+fl+'" controls autoplay></video>'};
+</script>
+</body>
+</html>

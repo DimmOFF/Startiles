@@ -5,18 +5,21 @@ export const DEFAULTS = {
   tileWidth: 228, iconSize: 50, maxColumns: '6', gridTop: 80, addAnchor: 'bottom', addOffset: 44, v: 3, gapX: 38, gapY: 36,
   showTitles: true, showDelete: true, showAdd: true, showSearch: true,
   showBmGroup: true,                                         // Bookmarks mode: show the default "Bookmarks" group (links lying directly in the root folder)
-  engine: 'google', searchSuggest: true, bgType: 'color', bgUrl: '', ratio: 1.34, tileRadius: 10, source: 'speeddial', bookmarksRootId: null, showLongTitle: true, groupsMaxPx: 1000, groupsMaxPct: 95, animDelete: true, simpleBatchDelete: true, deleteAnim: 'dust', animReflow: true, animGroups: true, animFolders: true, hiResIcons: true,
+  engine: 'default', searchSuggest: true, bgType: 'color', bgUrl: '', ratio: 1.34, tileRadius: 10, source: 'speeddial', bookmarksRootId: null, showLongTitle: true, groupsMaxPx: 1000, groupsMaxPct: 95, animDelete: true, simpleBatchDelete: true, deleteAnim: 'dust', animReflow: true, animGroups: true, animFolders: true, hiResIcons: true,
   groupsTop: 42, groupsSticky: true, searchTop: 70, folderSize: 70, animMs: 280,
   gearAnchor: 'top', gearSize: 50, gearOffset: 12, gearAutoHide: false, gearRadius: 150,      // settings icon: the same offset from the right edge and from the top / bottom edge
   iconAutoRefresh: true, iconRefreshEvery: 'month', pvService: 'off', pvServiceUrl: '',          // re-check site icons / page previews once a day | week | month | year
   undoShow: true, undoAnchor: 'right', undoSec: 4, undoOffset: 44,      // the Undo bar after a deletion: shown | where (right | center) | seconds | distance from the bottom (and the right) edge
   language: 'auto',                                                    // the language of the interface: auto (the browser's) | en | de | es | fr | ru | uk
   activeGroup: null,
-  engineByMode: { speeddial: 'google', bookmarks: 'bookmarks' },   // the search engine of each mode: switching the mode brings its own back
+  engineByMode: { speeddial: 'default', bookmarks: 'bookmarks' },   // the search source of each mode (default = the browser's web search | bookmarks): switching the mode brings its own back
   modeChosen: false,                                         // the first-run question "Speed Dials or Bookmarks?" has been answered (asked again after Reset > Settings)
   lastFit: 'cover',                                          // last used Fit of an own thumbnail image (cover | contain | icon | wide): preselected for new ones
 };
 let cache = { ...DEFAULTS };
+// The search field searches the web with the browser's own default search engine (Chrome Search API) or filters the bookmarks.
+// The extension's own list of search engines (Google, Bing...) was removed: a saved or imported one becomes the browser's search.
+const normEngine = (e) => (e === 'bookmarks' ? 'bookmarks' : 'default');
 
 export async function load() {
   const r = await chrome.storage.local.get(['settings', 'bgSrc']);
@@ -49,7 +52,9 @@ export async function load() {
   if (r.settings && st.modeChosen === undefined) st.modeChosen = true;   // an existing installation already works in some mode: do not ask
   if ((st.v || 0) < 8 && st.groupsSticky === false) delete st.groupsSticky;   // the pinned groups bar is now on by default (the old value was only the former default)
   if ('noAnim' in st) { if (st.noAnim === true) st.animMode = 'off'; delete st.noAnim; }   // 'Disable all animations' became the Animations list: Auto / ON / OFF
+  if (st.engine) st.engine = normEngine(st.engine);
   st.engineByMode = { ...DEFAULTS.engineByMode, ...(st.engineByMode || {}) };
+  for (const k of Object.keys(st.engineByMode)) st.engineByMode[k] = normEngine(st.engineByMode[k]);
   if (st.engine) st.engineByMode[st.source === 'bookmarks' ? 'bookmarks' : 'speeddial'] = st.engine;   // the engine in use belongs to the mode in use
   cache = { ...DEFAULTS, ...st, v: 9, bgSrc: r.bgSrc || '' };
   if (cache.bgSrc && !cache.bgSrc.startsWith('data:')) {      // older versions kept a URL in bgSrc
@@ -65,6 +70,7 @@ export async function load() {
 export const get = () => cache;
 export async function set(patch) {
   patch = { ...patch };
+  if ('engine' in patch) patch.engine = normEngine(patch.engine);
   const modeOf = (s) => (s === 'bookmarks' ? 'bookmarks' : 'speeddial');
   const from = modeOf(cache.source), to = 'source' in patch ? modeOf(patch.source) : from;
   if ('engine' in patch) {                                       // an engine chosen now is remembered for the mode it is chosen in

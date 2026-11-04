@@ -36,7 +36,7 @@ const DEF = {
   iconSize: rng('Icon Size in Thumbnail', 15, 80, '%'),
   gapX: rng('Horizontal Gap', 0, 80),
   gapY: rng('Vertical Gap', 0, 80),
-  searchSuggest: sw('Search suggestions'),
+  searchSuggest: sw('Suggestions from bookmarks and history'),
   hiResIcons: sw('Try to fetch hi-res icons & previews'),
   iconAutoRefresh: { ...sw('Auto-refresh icons & previews'), after: () => refreshAll() },
   pvService: { type: 'select', label: 'Online screenshots (Pageview)', options: [['off', 'Off'], ['thumio', 'thum.io'], ['microlink', 'Microlink'], ['custom', 'Custom URL']], after: () => refreshAll() },
@@ -118,27 +118,24 @@ function buildBgImage() {
 
 let hooks = {}, engineMap = {};
 
-// Search engine picker: a custom dropdown, because native <select> cannot show icons.
+// Search source picker (the browser's web search | Bookmarks): a custom dropdown, because native <select> cannot show icons.
 function buildEngine() {
-  const row = el('div', 'row', '<span>Search Engine</span>');
+  const row = el('div', 'row', '<span>Search in</span>');
   const dd = el('div', 'dd');
   const btn = el('button', 'dd-btn'); btn.type = 'button';
   const list = el('div', 'dd-list'); list.hidden = true;
-  const icon = (origin) => {
-    if (!origin) return el('span', 'bm-ico', svg(ICON.bookmark, 16));      // Bookmarks has no site icon
-    const i = new Image(); i.alt = ''; i.draggable = false; T.setSiteIcon(i, origin, 32); return i;
-  };
+  const icon = (kind) => el('span', 'bm-ico', svg(kind === 'bookmarks' ? ICON.bookmark : ICON.search, 16));
   const label = (t) => { const s = el('span'); s.textContent = t; return s; };
   const items = [];
   const paint = () => {
-    const cur = S.get().engine in engineMap ? S.get().engine : 'google';
-    const [name, , origin] = engineMap[cur];
-    btn.replaceChildren(icon(origin), label(name), el('span', 'caret', '▾'));
+    const cur = S.get().engine in engineMap ? S.get().engine : 'default';
+    const [name, kind] = engineMap[cur];
+    btn.replaceChildren(icon(kind), label(name), el('span', 'caret', '▾'));
     items.forEach(([k, it]) => it.classList.toggle('on', k === cur));
   };
-  Object.entries(engineMap).forEach(([k, [name, , origin]]) => {
+  Object.entries(engineMap).forEach(([k, [name, kind]]) => {
     const it = el('button', 'dd-item'); it.type = 'button';
-    it.append(icon(origin), label(name));
+    it.append(icon(kind), label(name));
     it.onclick = () => { S.set({ engine: k }); list.hidden = true; refreshAll(); hooks.onEngine(); };
     items.push([k, it]);
     list.append(it);
@@ -462,7 +459,7 @@ export function init({ engines, onEngine, onRefreshIcons, onSource, onPickRoot, 
   extraRefresh.push(() => { bmGroupRow.hidden = S.get().source !== 'bookmarks'; });
   bmGroupRow.hidden = S.get().source !== 'bookmarks';
   const modeCard = card(CARD_ICON.mode, 'Mode', 'Where your tiles come from.', null, fields(build('source', true), pickRow, bmGroupRow), el('p', 'note storage-note'));
-  const searchCard = card(CARD_ICON.search, 'Search', 'The search engine and its suggestions.', null, fields('engine', 'searchSuggest'));
+  const searchCard = card(CARD_ICON.search, 'Search', 'The web search uses your browser\'s default search engine.', null, fields('engine', 'searchSuggest'));
   const langCard = card('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 'Language', 'The language of the interface.', null, fields('language'));
   const iconsCard = card(CARD_ICON.image, 'Icons & Previews', 'Site icons and page previews on the tiles.', null,
     fields('hiResIcons', 'iconAutoRefresh', dep('iconRefreshEvery'), 'pvService', 'pvServiceUrl', 'refreshIcons'), build('pvNote'));

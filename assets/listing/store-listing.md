@@ -45,7 +45,7 @@ TWO MODES, ONE CLICK TO SWITCH
 • Bookmarks mode: show your own bookmarks (the Bookmarks bar or any folder you choose) as a visual tile board. Top-level folders become groups, nested folders open as smooth animated windows, and nothing is copied or locked inside the extension. Renaming, moving or deleting a tile here changes your real bookmark, while Speed Dial mode leaves your own bookmarks untouched.
 
 FIND ANY BOOKMARK INSTANTLY
-Pick "Bookmarks" as the search engine and the tiles of all groups and folders are filtered while you type, by title or by address. Press Enter to open the first match, Esc to clear. Prefer the web? Use your favorite search engines directly from the new tab, with optional suggestions.
+Switch the search field to "Bookmarks" and the tiles of all groups and folders are filtered while you type, by title or by address. Press Enter to open the first match, Esc to clear. Searching the web instead? It uses your browser's default search engine.
 
 EVERYTHING YOU NEED
 • Groups bar, folders and nested folders
@@ -58,7 +58,7 @@ EVERYTHING YOU NEED
 • Export and import a backup of your settings, themes and tiles
 
 YOUR DATA STAYS YOURS
-Tiles are ordinary browser bookmarks, so they follow your browser's own bookmark sync if you use it. No account, no ads. Startiles has no servers of its own and sends no analytics; it only contacts the icon services and the search engine you choose, when needed. You can switch off icon and preview lookups and search suggestions in Advanced Settings.
+Tiles are ordinary browser bookmarks, so they follow your browser's own bookmark sync if you use it. No account, no ads. Startiles has no servers of its own and sends no analytics; it only contacts the icon services and the sites of your tiles, when needed. You can switch off icon and preview lookups in Advanced Settings.
 
 GET STARTED
 Open a new tab. On the first start Startiles asks how you want to work: Speed Dials (its own folder, your bookmarks stay untouched) or Bookmarks (pick any bookmarks folder, and the search is set to Bookmarks right away). You can change this at any time in Advanced Settings. Click "+ Shortcut" to add a site.
@@ -81,23 +81,24 @@ These are real captures of the running extension, placed in a browser window fra
 
 ## 6. Privacy practices tab (the dashboard asks for these)
 
-**Single purpose:** Replace the new tab page with a visual speed dial and bookmark board with groups, folders and search.
+**Single purpose:** Replace the new tab page with a visual speed dial and bookmark board (groups, folders and a search field that filters the bookmarks). The search field's web search is run by the browser with the user's own default search engine (Chrome Search API); the extension does not change or provide a search engine.
 
 **Permission justifications** (paste one per field):
 
 - `bookmarks`: Tiles, groups and folders are stored as ordinary browser bookmarks (the "Startiles Speed Dial" folder, or the folder the user chooses in Bookmarks mode). The extension reads, creates, moves and deletes only those bookmarks when the user edits tiles.
 - `storage` and `unlimitedStorage`: Settings, themes, per-tile thumbnail choices and user images are saved locally. Page previews and user images can exceed the default quota.
 - `favicon`: Shows the site icon on tiles and next to tile titles.
-- `history`: Used only for address suggestions in the Add / Edit dialog (bookmarks, visited sites and popular sites matching what the user types).
+- `history`: Used only for address suggestions (bookmarks, visited sites and popular sites matching what the user types), computed locally.
+- `search`: Used only to run a web search typed in the new tab's search field with the browser's own default search engine (`chrome.search.query`). The extension does not read the results and does not change any search setting.
 - `tabs`: For tiles set to "Pageview", the extension notices when the active tab finishes loading and takes a screenshot of that page for the tile, at most every 6 hours per page. The toolbar button opens the new tab page.
-- Host permissions (`<all_urls>`): Needed to read the head of the user's own bookmarked sites to find their logos and preview images, to capture the visible tab for Pageview tiles, and to request search suggestions from the search engine the user selected. No page content is read or modified.
+- Host permissions (`<all_urls>`): Needed to read the head of the user's own bookmarked sites to find their logos and preview images, and to capture the visible tab for Pageview tiles. No page content is read or modified.
 
 **Remote code:** none. All scripts are packaged in the extension.
 
 **Data usage disclosure** (what to tick and explain):
 
 - The extension handles web history (address suggestions, processed locally) and bookmarks (the user's own, processed locally). Nothing is sold, transferred to third parties for unrelated purposes or used for creditworthiness or lending.
-- Network requests that include data: icon lookups send the domain of a bookmarked site to public icon services (Google favicon services and DuckDuckGo icons), and search suggestions send the text typed in the search field to the search engine the user selected. Both can be switched off in Advanced Settings ("Try to fetch hi-res icons & previews", "Search suggestions"). There are no developer servers and no analytics.
+- Network requests that include data: icon lookups send the domain of a bookmarked site to public icon services (Google favicon services and DuckDuckGo icons), and nothing typed in the search field is sent by the extension (a web search is handed to the browser's default search engine through the Chrome Search API). Icon and preview lookups can be switched off in Advanced Settings ("Try to fetch hi-res icons & previews"). There are no developer servers and no analytics.
 
 **Privacy policy:** the dashboard requires a link. A short page is enough: what is stored locally, the two kinds of requests above, no analytics, no accounts, a contact email. I can write it if you want.
 

@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Startiles - Speed Dial X Bookmarks Tile",
-  "version": "2.0.96",
+  "version": "2.0.97",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
-  "permissions": ["bookmarks", "storage", "unlimitedStorage", "favicon", "history", "tabs"],
+  "permissions": ["bookmarks", "storage", "unlimitedStorage", "favicon", "history", "tabs", "search"],
   "background": {"service_worker": "background.js"},
   "host_permissions": ["<all_urls>"],
   "action": {"default_title": "Open Startiles Speed Dial in a new tab"},

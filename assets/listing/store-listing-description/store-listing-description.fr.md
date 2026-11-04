@@ -9,7 +9,7 @@ DEUX MODES, UN SEUL CLIC POUR CHANGER
 • Mode Favoris : affichez vos propres favoris (la barre de favoris ou n’importe quel dossier de votre choix) sous forme de tableau visuel de tuiles. Les dossiers de premier niveau deviennent des groupes, les dossiers imbriqués s’ouvrent dans des fenêtres animées fluides, et rien n’est copié ni enfermé dans l’extension. Renommer, déplacer ou supprimer une tuile ici modifie votre véritable favori, alors que le mode Speed Dial laisse vos propres favoris intacts.
 
 RETROUVEZ N’IMPORTE QUEL FAVORI INSTANTANÉMENT
-Choisissez « Favoris » comme moteur de recherche : les tuiles de tous les groupes et dossiers sont filtrées pendant la saisie, par titre ou par adresse. Appuyez sur Entrée pour ouvrir le premier résultat, sur Échap pour effacer. Vous préférez le Web ? Utilisez vos moteurs de recherche favoris directement depuis le nouvel onglet, avec des suggestions en option. Saisir ou coller une adresse l’ouvre directement.
+Basculez le champ de recherche sur « Favoris » : les tuiles de tous les groupes et dossiers sont filtrées pendant la saisie, par titre ou par adresse. Appuyez sur Entrée pour ouvrir le premier résultat, sur Échap pour effacer. Vous préférez le Web ? La recherche utilise le moteur de recherche par défaut de votre navigateur. Saisir ou coller une adresse l’ouvre directement.
 
 TOUT CE DONT VOUS AVEZ BESOIN
 • Barre de groupes, dossiers et dossiers imbriqués.
@@ -27,7 +27,7 @@ TOUT CE DONT VOUS AVEZ BESOIN
 VOS DONNÉES RESTENT LES VÔTRES
 Les tuiles sont de simples favoris du navigateur : elles suivent donc la synchronisation des favoris de votre navigateur si vous l’utilisez. Sans compte, sans publicité. Startiles n’a pas de serveurs propres et n’envoie aucune donnée d’analyse.
 
-Pour créer les miniatures, l’extension ne contacte que ce dont une tuile a besoin : les services d’icônes, les sites web que vous ajoutez (pour lire leur icône et leur image d’aperçu), les services des sites dont elle affiche les couvertures (par exemple YouTube) et le moteur de recherche que vous choisissez. Les services de captures d’écran en ligne sont désactivés par défaut et ne sont utilisés que si vous en activez un. La recherche de logos en ligne, facultative (Wikidata et Wikimedia Commons), ne s’exécute que lorsque vous appuyez sur son bouton. Vous pouvez désactiver la recherche d’icônes et d’aperçus ainsi que les suggestions de recherche dans les paramètres avancés.
+Pour créer les miniatures, l’extension ne contacte que ce dont une tuile a besoin : les services d’icônes, les sites web que vous ajoutez (pour lire leur icône et leur image d’aperçu) et les services des sites dont elle affiche les couvertures (par exemple YouTube). Les services de captures d’écran en ligne sont désactivés par défaut et ne sont utilisés que si vous en activez un. La recherche de logos en ligne, facultative (Wikidata et Wikimedia Commons), ne s’exécute que lorsque vous appuyez sur son bouton. Vous pouvez désactiver la recherche d’icônes et d’aperçus dans les paramètres avancés.
 
 POUR COMMENCER
 Ouvrez un nouvel onglet. Au premier démarrage, Startiles vous demande comment vous voulez travailler : Speed Dials (son propre dossier, vos favoris restent intacts) ou Favoris (choisissez n’importe quel dossier de favoris, et la recherche est aussitôt réglée sur Favoris). Vous pouvez changer cela à tout moment dans les paramètres avancés. Cliquez sur « + Raccourci » pour ajouter un site.

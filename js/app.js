@@ -7,20 +7,15 @@ import * as SettingsUI from './settings-ui.js';
 import { pickFolder } from './folder-picker.js';
 import * as Icons from './icons.js';
 import * as Suggest from './suggest.js';
-import * as SearchSuggest from './search-suggest.js';
 import { playDelete } from './delete-anims.js';
 import * as I from './i18n.js';
 
+// The search field has two sources: the web search of the browser and the Bookmarks filter. The web search is run by the browser itself with ITS default
+// search engine (Chrome Search API, see goSearch): the extension has no search engines of its own and never changes the one the user has chosen.
+// [name, kind]
 const ENGINES = {
-  google:     ['Google',      'https://www.google.com/search?q=%s',       'https://www.google.com'],
-  bing:       ['Bing',        'https://www.bing.com/search?q=%s',         'https://www.bing.com'],
-  duckduckgo: ['DuckDuckGo',  'https://duckduckgo.com/?q=%s',             'https://duckduckgo.com'],
-  yandex:     ['Yandex',      'https://yandex.com/search/?text=%s',       'https://yandex.com'],
-  brave:      ['Brave',       'https://search.brave.com/search?q=%s',     'https://search.brave.com'],
-  ecosia:     ['Ecosia',      'https://www.ecosia.org/search?q=%s',       'https://www.ecosia.org'],
-  yahoo:      ['Yahoo',       'https://search.yahoo.com/search?p=%s',     'https://search.yahoo.com'],
-  startpage:  ['Startpage',   'https://www.startpage.com/do/search?q=%s', 'https://www.startpage.com'],
-  bookmarks:  ['Bookmarks',   null,                                       null],   // not a web search: filters the bookmarks of all groups
+  default:   ['Default search engine', 'web'],
+  bookmarks: ['Bookmarks',             'bookmarks'],   // not a web search: filters the bookmarks of all groups
 };
 
 const gridEl = $('#grid'), layer = $('#folder-layer'), nav = $('#groups'), dlg = $('#dlg'), ctx = $('#ctx');
@@ -1103,18 +1098,15 @@ const q = $('#q'), qClear = $('#q-clear');
 const bmMode = () => S.get().engine === 'bookmarks';
 const bmFilterOn = () => bmMode() && q.value.trim() !== '';
 function updateSearch() {
-  const [name, , origin] = ENGINES[S.get().engine] || ENGINES.google;
-  q.placeholder = I.t('Search {name}', { name: I.t(name) });
+  const [name, kind] = ENGINES[S.get().engine] || ENGINES.default;
+  q.placeholder = kind === 'bookmarks' ? I.t('Search {name}', { name: I.t(name) }) : I.t('Search the web');
   const img = $('#engine-ico');
   let bm = $('#engine-bm');
-  if (!origin) {                                              // Bookmarks: a drawn icon instead of a site icon
-    if (!bm) { bm = el('span', null, svg(ICON.bookmark, 18)); bm.id = 'engine-bm'; img.after(bm); }
-    img.hidden = true; bm.hidden = false;
-    sgClose();
-  } else {
-    img.hidden = false; if (bm) bm.hidden = true;
-    T.setSiteIcon(img, origin, 32);
-  }
+  if (!bm) { bm = el('span'); bm.id = 'engine-bm'; img.after(bm); }
+  img.hidden = true;                                          // both sources have a drawn icon: the web search is the browser's own, there is no site icon
+  bm.innerHTML = svg(kind === 'bookmarks' ? ICON.bookmark : ICON.search, 18);
+  bm.hidden = false;
+  if (kind === 'bookmarks') sgClose();
   syncClear();
   if (root && (bmFilterOn() || gridEl.classList.contains('search-results'))) renderGrid();   // apply / drop the filter right away
 }
@@ -1164,37 +1156,26 @@ const goSearch = (v) => {
   if (!v) return;
   if (bmMode()) { const m = bmMatches()[0]; if (m) location.href = m.url; return; }   // Enter opens the first match
   const looksUrl = /^(https?:\/\/|chrome:\/\/)\S+$/i.test(v) || /^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(v);
-  const tpl = (ENGINES[S.get().engine] || ENGINES.google)[1];
-  location.href = looksUrl ? normalizeUrl(v) : tpl.replace('%s', encodeURIComponent(v));
+  if (looksUrl) { location.href = normalizeUrl(v); return; }
+  // A web search goes to the user's own default search engine through the Chrome Search API (the extension has no search engine of its own).
+  try { chrome.search.query({ text: v, disposition: 'CURRENT_TAB' }); } catch { /* the Search API is not available in this browser */ }
 };
 
-/* search autocomplete: engine query suggestions + matching bookmarks / history sites */
-const sgBox = el('div', 'sg'); sgBox.dataset.nt = '';          // the search suggestions are texts of the search engine / the user: never translated
+/* address autocomplete: matching bookmarks / history sites / popular sites (all local, nothing is sent anywhere) */
+const sgBox = el('div', 'sg'); sgBox.dataset.nt = '';          // the suggestions are the user's own bookmarks and sites: never translated
 sgBox.hidden = true;
 $('#search').append(sgBox);
-let sgItems = [], sgSel = -1, sgTyped = '', sgTok = 0, sgAbort = null, sgTimer;
-const sgClose = () => { sgBox.hidden = true; sgItems = []; sgSel = -1; sgTok++; sgAbort?.abort(); };
+let sgItems = [], sgSel = -1, sgTyped = '', sgTok = 0, sgTimer;
+const sgClose = () => { sgBox.hidden = true; sgItems = []; sgSel = -1; sgTok++; };
 function sgRender() {
   sgBox.replaceChildren();
-  const typed = sgTyped.toLowerCase();
   sgItems.forEach((it, i) => {
     const b = el('button', 'sg-item' + (i === sgSel ? ' on' : ''));
     b.type = 'button';
-    if (it.url) {
-      const im = new Image(); im.className = 'sg-ico'; im.alt = ''; im.draggable = false; T.setSiteIcon(im, it.url, 32);
-      const t = el('span', 'sg-t'); t.textContent = it.title;
-      const h = el('small'); h.textContent = it.url.replace(/^https?:\/\//, '');
-      b.append(im, t, h);
-    } else {
-      b.append(el('span', 'sg-ico sg-mag', svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 15)));
-      const t = el('span', 'sg-t');
-      const low = it.text.toLowerCase();
-      if (typed && low.startsWith(typed)) {
-        t.append(document.createTextNode(it.text.slice(0, typed.length)));
-        const r = el('b'); r.textContent = it.text.slice(typed.length); t.append(r);
-      } else t.textContent = it.text;
-      b.append(t);
-    }
+    const im = new Image(); im.className = 'sg-ico'; im.alt = ''; im.draggable = false; T.setSiteIcon(im, it.url, 32);
+    const t = el('span', 'sg-t'); t.textContent = it.title;
+    const h = el('small'); h.textContent = it.url.replace(/^https?:\/\//, '');
+    b.append(im, t, h);
     b.onmousedown = (e) => e.preventDefault();             // keep focus in the field
     b.onclick = () => sgPick(i);
     sgBox.append(b);
@@ -1204,24 +1185,16 @@ function sgRender() {
 const sgPick = (i) => {
   const it = sgItems[i];
   if (!it) return;
-  if (it.url) location.href = it.url; else { q.value = it.text; goSearch(it.text); }
+  location.href = it.url;
 };
 async function sgFetch() {
   const v = q.value.trim();
   sgTyped = q.value;
   if (!v || !S.get().searchSuggest || bmMode()) { sgClose(); return; }
   const tok = ++sgTok;
-  sgAbort?.abort();
-  sgAbort = new AbortController();
-  const [web, sites] = await Promise.all([
-    SearchSuggest.queries(S.get().engine, v, sgAbort.signal),
-    Suggest.suggest(v).catch(() => []),
-  ]);
+  const sites = await Suggest.suggest(v).catch(() => []);
   if (tok !== sgTok) return;                                // a newer keystroke superseded this one
-  const looksUrl = /[./]/.test(v);
-  const siteItems = sites.slice(0, looksUrl ? 4 : 2).map((s) => ({ url: s.url, title: s.title }));
-  const webItems = web.slice(0, looksUrl ? 4 : 6).map((text) => ({ text }));
-  sgItems = looksUrl ? [...siteItems, ...webItems] : [...webItems, ...siteItems];
+  sgItems = sites.slice(0, 6).map((s) => ({ url: s.url, title: s.title }));
   sgSel = -1;
   sgRender();
 }
@@ -1235,7 +1208,7 @@ q.addEventListener('keydown', (e) => {
     const n = sgItems.length;
     sgSel = e.key === 'ArrowDown' ? (sgSel + 1 >= n ? -1 : sgSel + 1) : (sgSel - 1 < -1 ? n - 1 : sgSel - 1);
     const it = sgItems[sgSel];
-    q.value = it ? (it.text || it.url) : sgTyped;          // preview the choice in the field
+    q.value = it ? it.url : sgTyped;                       // preview the choice in the field
     sgRender();
   } else if (e.key === 'Enter' && sgSel >= 0) {
     e.preventDefault();

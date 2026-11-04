@@ -88,7 +88,7 @@ On the very first start (and again after *Reset to Default → Settings*) a wind
 | Tiles live in | their own folder, *Startiles Speed Dial* | a bookmarks folder you choose |
 | Groups are | sub-folders of that folder | sub-folders of your folder |
 | Your bookmarks | never touched | shown as the start page; renaming, deleting and moving change them |
-| Search field | the engine you picked | set to **Bookmarks** (change it any time) |
+| Search field | web search with the browser's default search engine | set to **Bookmarks** (change it any time) |
 
 </td>
   </tr>
@@ -109,8 +109,8 @@ On the very first start (and again after *Reset to Default → Settings*) a wind
 - **Keyboard shortcut**: *Open Startiles in a new tab* can be given a key that works in any tab of the browser (*Advanced Settings → General → Shortcuts*; the key is set on the browser's own shortcuts page, none is assigned by default).
 
 ### Search
-- Pick your favourite search engine from a list of popular ones, with optional query suggestions. Typing an address opens it directly.
-- The **Bookmarks** engine is not a web search: while you type, the tiles of all groups (and their folders) are filtered by title and address. `Enter` opens the first match, `Esc` or the **×** in the field clears it, a click on a group tab leaves the results.
+- A web search is run by the browser itself with **your browser's default search engine** (through the Chrome Search API, `search` permission): Startiles has no search engines of its own and never changes the one you chose. Typing an address opens it directly. While you type, matching bookmarks, history sites and popular sites are suggested locally (optional; nothing is sent anywhere).
+- The **Bookmarks** source is not a web search: while you type, the tiles of all groups (and their folders) are filtered by title and address. `Enter` opens the first match, `Esc` or the **×** in the field clears it, a click on a group tab leaves the results.
 
 ### Thumbnails
 The **Add / Edit** dialog has an address with autocomplete (bookmarks, history, popular sites), a title, and the thumbnail:
@@ -188,7 +188,7 @@ The highlighted group, field and buttons get a focus ring, the highlighted tile 
 
 ## 🔧 Settings
 
-**Quick Settings** (the gear icon): mode (Speed Dials / Bookmarks), theme, search engine, tile size, ratio, maximum columns, icon size, and the **Advanced Settings…** button.
+**Quick Settings** (the gear icon): mode (Speed Dials / Bookmarks), theme, search source (web search / Bookmarks), tile size, ratio, maximum columns, icon size, and the **Advanced Settings…** button.
 
 **Advanced Settings** is a movable window with four tabs: **General**, **Appearance** (Layout / Theme), **Animations** and **About**. It closes on a click outside or `Esc`.
 
@@ -197,8 +197,8 @@ The highlighted group, field and buttons get a focus ring, the highlighted tile 
 
 | Category | Options |
 |---|---|
-| Mode | Speed Dials / Bookmarks; **Choose root folder…** (Bookmarks mode); path of the root folder. Each mode remembers its own search engine and brings it back when you switch (in Bookmarks mode it starts as *Bookmarks*) |
-| Start Page | Theme; search engine (incl. Bookmarks); search suggestions; page background Color / URL / Image |
+| Mode | Speed Dials / Bookmarks; **Choose root folder…** (Bookmarks mode); path of the root folder. Each mode remembers its own search source and brings it back when you switch (in Bookmarks mode it starts as *Bookmarks*) |
+| Start Page | Theme; search in (browser's web search / Bookmarks); suggestions from bookmarks and history; page background Color / URL / Image |
 | Icons & Previews | Try to fetch hi-res icons & previews; **Auto-refresh** icons & previews once a day / week / month (default) / year, refresh site icons now |
 | Language | Interface language: *Auto* (the language of the browser; English when it is not supported), English, Deutsch, Español, Français, Русский, Українська, Português (Brasil), Polski, Italiano, Türkçe, 日本語, 简体中文, 한국어. The page reloads after a change |
 | Shortcuts | The keys of the keyboard shortcuts that work in any tab (*Open Startiles in a new tab*) and the **Change shortcuts…** button, which opens the browser's shortcuts page |
@@ -277,16 +277,17 @@ Ticking *Speed Dials* ticks both preview options; they can also be reset on thei
 | `storage`, `unlimitedStorage` | settings, thumbnails, screenshots, cache |
 | `favicon` | the browser's own favicon cache |
 | `history` | address autocomplete in the Add dialog |
-| `tabs` + all sites (`<all_urls>`) | Pageview screenshots (background.js, only for tiles set to Pageview; a tile opened from the new tab is captured again at most every 30 min, other visits every 6 h; blank pages are skipped); reading the `<head>` of pages to find the best icon and `og:image`; search suggestions |
+| `search` | runs a web search typed in the search field with the browser's own default search engine (`chrome.search.query`); the extension reads nothing from it and changes no search setting |
+| `tabs` + all sites (`<all_urls>`) | Pageview screenshots (background.js, only for tiles set to Pageview; a tile opened from the new tab is captured again at most every 30 min, other visits every 6 h; blank pages are skipped); reading the `<head>` of pages to find the best icon and `og:image` |
 
-Requests made by the page: the **Search online** button of the Logo thumbnail asks wikidata.org and commons.wikimedia.org for logos (only when you press it, the site name is sent); icon services (Google favicon service, DuckDuckGo icons) for icons of search engines and sites; the selected search engine's public suggest endpoint while you type (switch **Search suggestions** off to stop this); the tiles' own sites for icons and previews (switch **Try to fetch hi-res icons & previews** off to stop this; **Auto-refresh** controls how often they are re-checked).
+Requests made by the page: the **Search online** button of the Logo thumbnail asks wikidata.org and commons.wikimedia.org for logos (only when you press it, the site name is sent); icon services (Google favicon service, DuckDuckGo icons) for icons of sites; the tiles' own sites for icons and previews (switch **Try to fetch hi-res icons & previews** off to stop this; **Auto-refresh** controls how often they are re-checked).
 
 </details>
 
 <details>
 <summary><b>Project files</b></summary>
 
-`newtab.html/css` – page · `background.js` – screenshots · `js/app.js` – page logic · `js/model.js` – bookmarks storage · `js/settings*.js` – settings and their UI · `js/networker.js` (+ `js/net.js`) – a Web Worker that makes all requests to sites for icons and previews (so Chrome does not log CSP errors for the sites' preload headers) · `js/thumbs.js`, `js/icons.js` – thumbnails and icon search · `js/suggest.js`, `js/search-suggest.js` – address / search suggestions · `js/folder-picker.js` – root folder picker · `js/backup.js` – export / import · `js/import-foreign.js` – reading bookmarks HTML and the exports of other speed dial extensions · `js/range-fill.js` – the accent fill of sliders · `js/i18n.js` + `js/lang/<code>.js` – the interface languages (the English text is the key; a text missing in a language is shown in English; add a language with a new file and an entry in `i18n.js`) · `_locales/` – the translated name / description of the extension · `js/themes.js`, `js/theme-ui.js` – colour themes · `js/backup-ui.js` – Export / Import window · `js/delete-anims.js` – deletion animations (Fade, Pop, Dissolve, TV off, Shatter, Disintegrate, Poof) · `js/shatter.js` – the shatter effect.
+`newtab.html/css` – page · `background.js` – screenshots · `js/app.js` – page logic · `js/model.js` – bookmarks storage · `js/settings*.js` – settings and their UI · `js/networker.js` (+ `js/net.js`) – a Web Worker that makes all requests to sites for icons and previews (so Chrome does not log CSP errors for the sites' preload headers) · `js/thumbs.js`, `js/icons.js` – thumbnails and icon search · `js/suggest.js` – address suggestions (bookmarks, history, popular sites) · `js/folder-picker.js` – root folder picker · `js/backup.js` – export / import · `js/import-foreign.js` – reading bookmarks HTML and the exports of other speed dial extensions · `js/range-fill.js` – the accent fill of sliders · `js/i18n.js` + `js/lang/<code>.js` – the interface languages (the English text is the key; a text missing in a language is shown in English; add a language with a new file and an entry in `i18n.js`) · `_locales/` – the translated name / description of the extension · `js/themes.js`, `js/theme-ui.js` – colour themes · `js/backup-ui.js` – Export / Import window · `js/delete-anims.js` – deletion animations (Fade, Pop, Dissolve, TV off, Shatter, Disintegrate, Poof) · `js/shatter.js` – the shatter effect.
 
 </details>
 

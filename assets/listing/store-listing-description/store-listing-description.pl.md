@@ -9,7 +9,7 @@ DWA TRYBY, JEDNO KLIKNIĘCIE, BY PRZEŁĄCZYĆ
 • Tryb Zakładki: pokaż własne zakładki (pasek zakładek lub dowolny wybrany folder) jako wizualną tablicę kafelków. Foldery najwyższego poziomu stają się grupami, foldery zagnieżdżone otwierają się jako płynnie animowane okna, a nic nie jest kopiowane ani zamykane wewnątrz rozszerzenia. Zmiana nazwy, przeniesienie lub usunięcie kafelka zmienia tutaj Twoją prawdziwą zakładkę, natomiast tryb Speed Dial nie dotyka Twoich własnych zakładek.
 
 ZNAJDŹ DOWOLNĄ ZAKŁADKĘ W MGNIENIU OKA
-Wybierz „Zakładki” jako wyszukiwarkę, a kafelki wszystkich grup i folderów będą filtrowane w trakcie pisania, według tytułu lub adresu. Enter otwiera pierwsze dopasowanie, a Esc czyści pole. Wolisz internet? Korzystaj z ulubionych wyszukiwarek bezpośrednio na nowej karcie, opcjonalnie z podpowiedziami. Wpisanie lub wklejenie adresu otwiera go od razu.
+Przełącz pole wyszukiwania na „Zakładki”, a kafelki wszystkich grup i folderów będą filtrowane w trakcie pisania, według tytułu lub adresu. Enter otwiera pierwsze dopasowanie, a Esc czyści pole. Wolisz internet? Używana jest domyślna wyszukiwarka Twojej przeglądarki. Wpisanie lub wklejenie adresu otwiera go od razu.
 
 WSZYSTKO, CZEGO POTRZEBUJESZ
 • Pasek grup, foldery i foldery zagnieżdżone.
@@ -27,7 +27,7 @@ WSZYSTKO, CZEGO POTRZEBUJESZ
 TWOJE DANE ZOSTAJĄ TWOJE
 Kafelki to zwykłe zakładki przeglądarki, więc podążają za synchronizacją zakładek Twojej przeglądarki, jeśli z niej korzystasz. Bez konta, bez reklam. Startiles nie ma własnych serwerów i nie wysyła danych analitycznych.
 
-Do tworzenia miniatur kontaktuje się tylko z tym, czego potrzebuje kafelek: usługami ikon, dodanymi przez Ciebie stronami (aby odczytać ich ikonę i obraz podglądu), usługami serwisów, których okładki pokazuje (na przykład YouTube), oraz wybraną przez Ciebie wyszukiwarką. Internetowe usługi zrzutów ekranu są domyślnie wyłączone i używane tylko wtedy, gdy je włączysz. Opcjonalne wyszukiwanie logo online (Wikidata i Wikimedia Commons) uruchamia się tylko po naciśnięciu jego przycisku. Pobieranie ikon i podglądów oraz podpowiedzi wyszukiwania możesz wyłączyć w Ustawieniach zaawansowanych.
+Do tworzenia miniatur kontaktuje się tylko z tym, czego potrzebuje kafelek: usługami ikon, dodanymi przez Ciebie stronami (aby odczytać ich ikonę i obraz podglądu) oraz usługami serwisów, których okładki pokazuje (na przykład YouTube). Internetowe usługi zrzutów ekranu są domyślnie wyłączone i używane tylko wtedy, gdy je włączysz. Opcjonalne wyszukiwanie logo online (Wikidata i Wikimedia Commons) uruchamia się tylko po naciśnięciu jego przycisku. Pobieranie ikon i podglądów możesz wyłączyć w Ustawieniach zaawansowanych.
 
 JAK ZACZĄĆ
 Otwórz nową kartę. Przy pierwszym uruchomieniu Startiles zapyta, jak chcesz pracować: Speed Dials (własny folder, Twoje zakładki pozostają nietknięte) albo Zakładki (wybierz dowolny folder zakładek, a wyszukiwarka od razu zostanie ustawiona na Zakładki). Możesz to zmienić w dowolnej chwili w Ustawieniach zaawansowanych. Kliknij „+ Skrót”, aby dodać stronę.

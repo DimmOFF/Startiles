@@ -9,7 +9,7 @@ TWO MODES, ONE CLICK TO SWITCH
 • Bookmarks mode: show your own bookmarks (the Bookmarks bar or any folder you choose) as a visual tile board. Top-level folders become groups, nested folders open as smooth animated windows, and nothing is copied or locked inside the extension. Renaming, moving or deleting a tile here changes your real bookmark, while Speed Dial mode leaves your own bookmarks untouched.
 
 FIND ANY BOOKMARK INSTANTLY
-Pick "Bookmarks" as the search engine and the tiles of all groups and folders are filtered while you type, by title or by address. Press Enter to open the first match, Esc to clear. Prefer the web? Use your favorite search engines directly from the new tab, with optional suggestions. Typing or pasting an address opens it directly.
+Switch the search field to "Bookmarks" and the tiles of all groups and folders are filtered while you type, by title or by address. Press Enter to open the first match, Esc to clear. Searching the web instead? It uses your browser's default search engine. Typing or pasting an address opens it directly.
 
 EVERYTHING YOU NEED
 • Groups bar, folders and nested folders.
@@ -27,7 +27,7 @@ EVERYTHING YOU NEED
 YOUR DATA STAYS YOURS
 Tiles are ordinary browser bookmarks, so they follow your browser's own bookmark sync if you use it. No account, no ads. Startiles has no servers of its own and sends no analytics.
 
-To build thumbnails it only contacts what a tile needs: icon services, the websites you add (to read their icon and preview image), the services of sites whose covers it shows (for example YouTube), and the search engine you choose. Online screenshot services are off by default and used only if you turn one on. The optional online logo search (Wikidata and Wikimedia Commons) runs only when you press its button. You can switch off icon and preview lookups and search suggestions in Advanced Settings.
+To build thumbnails it only contacts what a tile needs: icon services, the websites you add (to read their icon and preview image) and the services of sites whose covers it shows (for example YouTube). Online screenshot services are off by default and used only if you turn one on. The optional online logo search (Wikidata and Wikimedia Commons) runs only when you press its button. You can switch off icon and preview lookups in Advanced Settings.
 
 GET STARTED
 Open a new tab. On the first start Startiles asks how you want to work: Speed Dials (its own folder, your bookmarks stay untouched) or Bookmarks (pick any bookmarks folder, and the search is set to Bookmarks right away). You can change this at any time in Advanced Settings. Click "+ Shortcut" to add a site.

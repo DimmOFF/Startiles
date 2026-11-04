@@ -9,7 +9,7 @@ DOS MODOS, UN CLIC PARA CAMBIAR
 • Modo Marcadores: muestra tus propios marcadores (la barra de marcadores o cualquier carpeta que elijas) como un tablero visual de mosaicos. Las carpetas de nivel superior se convierten en grupos, las carpetas anidadas se abren como ventanas animadas y fluidas, y no se copia ni se encierra nada dentro de la extensión. Renombrar, mover o eliminar un mosaico aquí cambia tu marcador real, mientras que el modo Speed Dial no toca tus marcadores.
 
 ENCUENTRA CUALQUIER MARCADOR AL INSTANTE
-Elige «Marcadores» como buscador y los mosaicos de todos los grupos y carpetas se filtran mientras escribes, por título o por dirección. Pulsa Intro para abrir la primera coincidencia y Esc para borrar. ¿Prefieres la web? Usa tus buscadores favoritos directamente desde la nueva pestaña, con sugerencias opcionales. Al escribir o pegar una dirección, se abre directamente.
+Cambia el campo de búsqueda a «Marcadores» y los mosaicos de todos los grupos y carpetas se filtran mientras escribes, por título o por dirección. Pulsa Intro para abrir la primera coincidencia y Esc para borrar. ¿Prefieres buscar en la web? Se usa el buscador predeterminado de tu navegador. Al escribir o pegar una dirección, se abre directamente.
 
 TODO LO QUE NECESITAS
 • Barra de grupos, carpetas y carpetas anidadas.
@@ -27,7 +27,7 @@ TODO LO QUE NECESITAS
 TUS DATOS SIGUEN SIENDO TUYOS
 Los mosaicos son marcadores normales del navegador, así que siguen la sincronización de marcadores de tu navegador si la usas. Sin cuenta, sin anuncios. Startiles no tiene servidores propios y no envía analíticas.
 
-Para crear las miniaturas, solo contacta con lo que un mosaico necesita: servicios de iconos, los sitios web que añades (para leer su icono y su imagen de vista previa), los servicios de los sitios cuyas portadas muestra (por ejemplo, YouTube) y el buscador que elijas. Los servicios de capturas de pantalla en línea están desactivados por defecto y solo se usan si activas uno. La búsqueda de logotipos en línea, opcional (Wikidata y Wikimedia Commons), solo se ejecuta cuando pulsas su botón. Puedes desactivar la búsqueda de iconos y vistas previas y las sugerencias de búsqueda en Configuración avanzada.
+Para crear las miniaturas, solo contacta con lo que un mosaico necesita: servicios de iconos, los sitios web que añades (para leer su icono y su imagen de vista previa) y los servicios de los sitios cuyas portadas muestra (por ejemplo, YouTube). Los servicios de capturas de pantalla en línea están desactivados por defecto y solo se usan si activas uno. La búsqueda de logotipos en línea, opcional (Wikidata y Wikimedia Commons), solo se ejecuta cuando pulsas su botón. Puedes desactivar la búsqueda de iconos y vistas previas en Configuración avanzada.
 
 PRIMEROS PASOS
 Abre una nueva pestaña. En el primer inicio, Startiles te pregunta cómo quieres trabajar: Speed Dials (su propia carpeta, tus marcadores quedan intactos) o Marcadores (elige cualquier carpeta de marcadores y el buscador se configura en Marcadores al instante). Puedes cambiarlo en cualquier momento en Configuración avanzada. Haz clic en «+ Acceso directo» para añadir un sitio.

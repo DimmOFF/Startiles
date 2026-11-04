@@ -9,7 +9,7 @@ DOIS MODOS, UM CLIQUE PARA ALTERNAR
 • Modo Marcadores: mostre os seus próprios marcadores (a barra de marcadores ou qualquer pasta que escolher) como um painel visual de blocos. As pastas de nível superior tornam-se grupos, as pastas aninhadas abrem-se como janelas animadas e fluidas, e nada é copiado nem fica preso dentro da extensão. Mudar o nome, mover ou eliminar um bloco aqui altera o seu marcador verdadeiro, enquanto o modo Speed Dial não mexe nos seus próprios marcadores.
 
 ENCONTRE QUALQUER MARCADOR NUM INSTANTE
-Escolha «Marcadores» como motor de pesquisa e os blocos de todos os grupos e pastas são filtrados enquanto escreve, por título ou por endereço. Prima Enter para abrir o primeiro resultado e Esc para limpar. Prefere a Web? Utilize os seus motores de pesquisa favoritos diretamente no novo separador, com sugestões opcionais. Ao escrever ou colar um endereço, este abre-se diretamente.
+Mude o campo de pesquisa para «Marcadores» e os blocos de todos os grupos e pastas são filtrados enquanto escreve, por título ou por endereço. Prima Enter para abrir o primeiro resultado e Esc para limpar. Prefere a Web? É utilizado o motor de pesquisa predefinido do seu navegador. Ao escrever ou colar um endereço, este abre-se diretamente.
 
 TUDO DE QUE PRECISA
 • Barra de grupos, pastas e pastas aninhadas.
@@ -27,7 +27,7 @@ TUDO DE QUE PRECISA
 OS SEUS DADOS CONTINUAM SEUS
 Os blocos são marcadores normais do navegador, por isso acompanham a sincronização de marcadores do seu navegador, se a utilizar. Sem conta, sem anúncios. O Startiles não tem servidores próprios e não envia dados de análise.
 
-Para criar as miniaturas, só contacta o que um bloco precisa: serviços de ícones, os sites que adiciona (para ler o ícone e a imagem de pré-visualização), os serviços dos sites cujas capas mostra (por exemplo, o YouTube) e o motor de pesquisa que escolher. Os serviços online de capturas de ecrã vêm desativados por predefinição e só são utilizados se ativar um. A pesquisa online de logótipos, opcional (Wikidata e Wikimedia Commons), só é executada quando prime o botão correspondente. Pode desativar a pesquisa de ícones e pré-visualizações e as sugestões de pesquisa nas Definições avançadas.
+Para criar as miniaturas, só contacta o que um bloco precisa: serviços de ícones, os sites que adiciona (para ler o ícone e a imagem de pré-visualização) e os serviços dos sites cujas capas mostra (por exemplo, o YouTube). Os serviços online de capturas de ecrã vêm desativados por predefinição e só são utilizados se ativar um. A pesquisa online de logótipos, opcional (Wikidata e Wikimedia Commons), só é executada quando prime o botão correspondente. Pode desativar a pesquisa de ícones e pré-visualizações nas Definições avançadas.
 
 COMECE JÁ
 Abra um novo separador. No primeiro arranque, o Startiles pergunta como quer trabalhar: Speed Dials (pasta própria, os seus marcadores ficam intactos) ou Marcadores (escolha qualquer pasta de marcadores e a pesquisa é definida como Marcadores de imediato). Pode alterar isto em qualquer altura nas Definições avançadas. Clique em «+ Atalho» para adicionar um site.

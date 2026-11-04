@@ -9,7 +9,7 @@ DUE MODALITÀ, UN CLIC PER CAMBIARE
 • Modalità Segnalibri: mostra i tuoi segnalibri (la barra dei segnalibri o qualsiasi cartella scelta da te) come una bacheca visiva di riquadri. Le cartelle di primo livello diventano gruppi, quelle annidate si aprono come finestre animate fluide e nulla viene copiato o bloccato all’interno dell’estensione. Rinominare, spostare o eliminare un riquadro qui modifica il tuo vero segnalibro, mentre la modalità Speed Dial lascia intatti i tuoi segnalibri.
 
 TROVA SUBITO QUALSIASI SEGNALIBRO
-Scegli «Segnalibri» come motore di ricerca e i riquadri di tutti i gruppi e le cartelle vengono filtrati mentre scrivi, per titolo o per indirizzo. Premi Invio per aprire la prima corrispondenza, Esc per cancellare. Preferisci il web? Usa direttamente dalla nuova scheda i tuoi motori di ricerca preferiti, con suggerimenti facoltativi. Digitando o incollando un indirizzo, questo si apre direttamente.
+Imposta il campo di ricerca su «Segnalibri» e i riquadri di tutti i gruppi e le cartelle vengono filtrati mentre scrivi, per titolo o per indirizzo. Premi Invio per aprire la prima corrispondenza, Esc per cancellare. Preferisci il web? Viene usato il motore di ricerca predefinito del browser. Digitando o incollando un indirizzo, questo si apre direttamente.
 
 TUTTO CIÒ DI CUI HAI BISOGNO
 • Barra dei gruppi, cartelle e cartelle annidate.
@@ -27,7 +27,7 @@ TUTTO CIÒ DI CUI HAI BISOGNO
 I TUOI DATI RESTANO TUOI
 I riquadri sono normali segnalibri del browser, quindi seguono la sincronizzazione dei segnalibri del tuo browser, se la usi. Nessun account, nessuna pubblicità. Startiles non ha server propri e non invia dati di analisi.
 
-Per creare le miniature contatta solo ciò di cui un riquadro ha bisogno: i servizi di icone, i siti web che aggiungi (per leggerne l’icona e l’immagine di anteprima), i servizi dei siti di cui mostra le copertine (per esempio YouTube) e il motore di ricerca che scegli. I servizi online di screenshot sono disattivati per impostazione predefinita e vengono usati solo se ne attivi uno. La ricerca online dei loghi, facoltativa (Wikidata e Wikimedia Commons), parte solo quando premi il relativo pulsante. Puoi disattivare la ricerca di icone e anteprime e i suggerimenti di ricerca nelle Impostazioni avanzate.
+Per creare le miniature contatta solo ciò di cui un riquadro ha bisogno: i servizi di icone, i siti web che aggiungi (per leggerne l’icona e l’immagine di anteprima) e i servizi dei siti di cui mostra le copertine (per esempio YouTube). I servizi online di screenshot sono disattivati per impostazione predefinita e vengono usati solo se ne attivi uno. La ricerca online dei loghi, facoltativa (Wikidata e Wikimedia Commons), parte solo quando premi il relativo pulsante. Puoi disattivare la ricerca di icone e anteprime nelle Impostazioni avanzate.
 
 PRIMI PASSI
 Apri una nuova scheda. Al primo avvio Startiles ti chiede come vuoi lavorare: Speed Dials (una cartella propria, i tuoi segnalibri restano intatti) oppure Segnalibri (scegli qualsiasi cartella di segnalibri e la ricerca viene subito impostata su Segnalibri). Puoi cambiare questa scelta in qualsiasi momento nelle Impostazioni avanzate. Fai clic su «+ Collegamento» per aggiungere un sito.
