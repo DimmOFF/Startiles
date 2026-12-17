@@ -441,4 +441,5 @@ export default {
  "The web search uses your browser's default search engine.": "La búsqueda web usa el buscador predeterminado de tu navegador.",
  "Search in": "Buscar en",
  "Web": "Web",
+ "Swipe between groups with the trackpad": "Cambiar de grupo deslizando con el trackpad",
 };

@@ -458,4 +458,5 @@ export default {
  "The web search uses your browser's default search engine.": "Поиск в интернете использует поисковую систему браузера по умолчанию.",
  "Search in": "Искать в",
  "Web": "Интернет",
+ "Swipe between groups with the trackpad": "Переключать группы свайпом по тачпаду",
 };

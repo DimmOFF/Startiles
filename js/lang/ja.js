@@ -419,4 +419,5 @@ export default {
  "The web search uses your browser's default search engine.": "ウェブ検索にはブラウザの既定の検索エンジンが使われます。",
  "Search in": "検索対象",
  "Web": "ウェブ",
+ "Swipe between groups with the trackpad": "トラックパッドのスワイプでグループを切り替え",
 };

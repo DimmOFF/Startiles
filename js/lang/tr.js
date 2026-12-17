@@ -419,4 +419,5 @@ export default {
  "The web search uses your browser's default search engine.": "Web araması tarayıcınızın varsayılan arama motorunu kullanır.",
  "Search in": "Şurada ara",
  "Web": "Web",
+ "Swipe between groups with the trackpad": "Grupları trackpad ile kaydırarak değiştir",
 };

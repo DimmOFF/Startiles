@@ -60,10 +60,11 @@ function activeGroup() {
 }
 
 /* ---------- groups ---------- */
-function renderGroups() {
-  const gs = groupList(), act = activeGroup();
+function renderGroups(activeId) {                              // activeId: show this group as active before the switch is committed
+  const gs = groupList(), act = gs.find((g) => g.id === (activeId ?? activeGroup()?.id)) || activeGroup();
   const hadFocus = nav.contains(document.activeElement);       // keep the keyboard focus across the re-render
   const focusKey = hadFocus ? (document.activeElement.dataset.id || (document.activeElement.classList.contains('add-group') ? 'add' : '')) : '';
+  const scrollLeft = nav.scrollLeft;
   nav.replaceChildren();
   gs.forEach((g) => {
     const b = el('button', 'group' + (g.id === act?.id ? ' active' : ''));
@@ -127,6 +128,7 @@ function renderGroups() {
     scheduleRefresh();
   };
   nav.append(add);
+  nav.scrollLeft = scrollLeft;
   if (hadFocus) {
     const t = focusKey === 'add' ? add : (focusKey && nav.querySelector(`.group[data-id="${focusKey}"]`)) || nav.querySelector('.group.active');
     t?.focus({ preventScroll: true });
@@ -135,6 +137,7 @@ function renderGroups() {
 // swipe all tiles away / in: towards the left when the target group is to the right, and vice versa
 let switchTok = 0;
 async function switchGroup(g) {
+  cancelSwipe();
   const gs = groupList(), cur = activeGroup();
   if (!cur || g.id === cur.id) return;
   const dir = gs.indexOf(g) > gs.indexOf(cur) ? 1 : -1;      // +1: the new group is on the right
@@ -440,11 +443,271 @@ function offerUndo(snaps, text) {
   if (undoBox.matches(':hover, :focus-within')) undoPause();     // the mouse is already on the bar: wait until it leaves
 }
 
+/* ---------- trackpad swipe between groups ---------- */
+// A horizontal trackpad swipe (wheel deltaX) drags the tile grid after the fingers and brings the neighbouring group's
+// tiles in from the side; when the gesture ends (a short pause in the wheel events) the page snaps to the next group or
+// back. The browser's Back / Forward gesture (three fingers on macOS/ChromeOS, or Alt+Left/Right) is caught too: the
+// history is kept as three entries around the page, [previous, current, next].
+const SW_STATE = 'msdSwipe';
+let swArmed = false, swHasForward = false;
+let swipe = null;                                                  // the gesture in progress: { pos, dir, target, peek, ... }
+let plainOn = false, plainAcc = 0, plainDone = false, plainIdle = 0;  // without animations: a simple threshold switch
+function plainReset() { plainOn = false; plainDone = false; plainAcc = 0; clearTimeout(plainIdle); }
+function groupNavAllowed() {                                       // the page is free to show another group
+  return !!root && !openId && !closing && !navBusy && !selMode && !bmFilterOn() &&
+    !dlg.open && !$('#picker').open && !$('#adv').open && !$('#reset-dlg').open && !$('#bk-dlg').open && !$('#mode-dlg').open;
+}
+function swipeAllowed() { return S.get().swipeGroups !== false && groupNavAllowed(); }
+function stepGroup(dir) {
+  if (openId || closing || navBusy) return false;
+  const gs = groupList();
+  if (gs.length < 2) return false;
+  const i = gs.findIndex((g) => g.id === activeGroup()?.id);
+  const g = i < 0 ? null : gs[i + dir];
+  if (!g) return false;
+  clearBmFilter();
+  switchGroup(g);
+  return true;
+}
+function swipeNeighbor(dir) {
+  const gs = groupList();
+  if (gs.length < 2) return null;
+  const i = gs.findIndex((g) => g.id === activeGroup()?.id);
+  return i < 0 ? null : gs[i + dir] || null;
+}
+// the neighbouring group is drawn in a fixed copy of the grid, exactly one window-width to the side
+function swipePeekEl(group, dir, r) {
+  const p = el('div', 'grid swipe-peek');
+  p.setAttribute('aria-hidden', 'true');
+  const cs = getComputedStyle(gridEl);
+  const edge = dir > 0 ? innerWidth : -innerWidth;
+  p.style.cssText = `position:fixed;left:${r.left + edge}px;top:${r.top}px;width:${r.width}px;margin:0;` +
+    `padding:${cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft};` +
+    `column-gap:${cs.columnGap};row-gap:${cs.rowGap};pointer-events:none;will-change:transform`;
+  const kids = group.children || [];
+  if (!kids.length) p.replaceChildren(el('p', 'empty', I.t('No shortcuts yet. Click “+ Shortcut” to add one.')));
+  else p.replaceChildren(...kids.map((n) => tileEl(n, null)));
+  return p;
+}
+function swipeSetPeek(dir) {
+  if (!swipe || swipe.peekDir === dir) return;
+  swipe.peek?.remove();
+  swipe.peek = null; swipe.peekDir = dir; swipe.target = null;
+  if (!dir) return;
+  const g = swipeNeighbor(dir);
+  if (!g) return;
+  swipe.target = g;
+  swipe.peek = swipePeekEl(g, dir, swipe.rect);
+  swipe.peek.style.transform = `translate3d(${swipe.pos}px,0,0)`;
+  document.body.append(swipe.peek);
+}
+function swipePaint() {
+  if (!swipe) return;
+  gridEl.style.transform = `translate3d(${swipe.pos}px,0,0)`;
+  if (swipe.peek) swipe.peek.style.transform = `translate3d(${swipe.pos}px,0,0)`;
+}
+function swipeStart(mouse) {
+  hideTip(); kbOff();
+  gridEl.getAnimations().forEach((a) => a.cancel());
+  document.body.classList.add('swiping');
+  const baseId = activeGroup()?.id || null;
+  swipe = { pos: 0, dir: 0, peekDir: null, target: null, peek: null, baseId, shownId: baseId, mouse: !!mouse, rect: gridEl.getBoundingClientRect(), v: 0, vx: 0, lastT: 0, idle: 0, raf: 0, phase: 'drag' };
+}
+function swipeShowGroup(g, id) {
+  if (!id || g.shownId === id) return;
+  g.shownId = id;
+  renderGroups(id);
+}
+function cancelSwipe() {
+  if (!swipe) return;
+  const g = swipe;
+  swipe = null;
+  clearTimeout(g.idle);
+  cancelAnimationFrame(g.raf);
+  g.peek?.remove();
+  gridEl.style.transform = '';
+  document.body.classList.remove('swiping');
+  if (g.shownId !== g.baseId) renderGroups(g.baseId);
+}
+function swipeMove(dx) {
+  const g = swipe, now = performance.now(), prev = g.pos;
+  let next = prev - dx;
+  const dir = next < 0 ? 1 : -1;                                   // +1: the next group comes in from the right
+  const target = swipeNeighbor(dir);
+  if (target) next = Math.max(-innerWidth, Math.min(innerWidth, next));
+  else { const max = Math.min(innerWidth * 0.07, 70); next = Math.max(-max, Math.min(max, next)); }
+  if (g.lastT) {
+    const v = (next - prev) / Math.max(1, now - g.lastT);
+    if (!g.vx || (v && Math.sign(g.vx) !== Math.sign(v))) g.vx = v;
+    else g.vx = g.vx * 0.65 + v * 0.35;
+  }
+  g.lastT = now;
+  g.pos = next;
+  g.dir = target ? dir : 0;
+  swipeSetPeek(target ? dir : 0);
+  swipePaint();
+  clearTimeout(g.idle);
+  g.idle = setTimeout(swipeEnd, g.mouse ? 110 : 90);               // a pause in the wheel events means the fingers let go
+}
+function swipeResume() {                                           // a new wheel event during the settle: carry on dragging from where it is
+  const g = swipe;
+  if (!g || g.phase !== 'snap') return;
+  cancelAnimationFrame(g.raf);
+  g.raf = 0;
+  g.phase = 'drag';
+  g.vx = g.v;
+  g.lastT = 0;
+}
+function swipeEnd() {
+  const g = swipe;
+  if (!g || g.phase !== 'drag') return;
+  clearTimeout(g.idle);
+  const dir = g.pos < 0 ? 1 : -1;
+  const abs = Math.abs(g.pos);
+  const target = g.target && g.dir === dir ? g.target : null;
+  const toward = g.vx * Math.sign(g.pos);                          // speed in the direction the page is being dragged
+  const threshold = g.mouse ? Math.min(innerWidth * 0.05, 60) : Math.min(innerWidth * 0.18, 300);
+  let commit = !!target && abs > 4 && (abs > threshold || (toward > 0.35 && abs > (g.mouse ? 16 : 24)));
+  if (commit && toward < -0.2 && abs < innerWidth * 0.5) commit = false;   // dragged past the threshold, then flicked back
+  const endPos = commit ? -dir * innerWidth : 0;
+  if (!commit) swipeShowGroup(g, g.baseId);
+  if (!S.anim('animGroups')) { swipeFinish(g, commit, target); return; }
+  g.phase = 'snap';
+  g.v = g.vx;                                                      // the settle continues with the speed the fingers had: no pause, no jerk
+  // underdamped spring: quick exponential settle (~0.2 s) with a slight springy overshoot, integrated in tiny fixed steps
+  const W = 0.07, Z = 0.78, bounce = Math.min(innerWidth * 0.02, 16);
+  let last = performance.now();
+  const step = (now) => {
+    if (swipe !== g || g.phase !== 'snap') return;
+    let left = Math.min(40, Math.max(0, now - last));
+    last = now;
+    while (left > 0) {
+      const h = Math.min(3, left);
+      left -= h;
+      g.v += (-2 * Z * W * g.v - W * W * (g.pos - endPos)) * h;
+      g.pos += g.v * h;
+      const past = commit ? (dir > 0 ? endPos - g.pos : g.pos - endPos) : Math.abs(g.pos);
+      if (past > bounce) {                                         // rubber-band limit at the far side: bounce back softly
+        g.pos = commit ? endPos - dir * bounce : Math.sign(g.pos) * bounce;
+        g.v = -g.v * 0.25;
+      }
+    }
+    if (commit) swipeShowGroup(g, Math.abs(g.pos) >= Math.abs(endPos) * 0.5 ? target.id : g.baseId);   // the bar switches halfway through the slide
+    swipePaint();
+    if (Math.abs(endPos - g.pos) < 0.5 && Math.abs(g.v) < 0.03) {
+      g.pos = endPos;
+      swipeFinish(g, commit, target);
+      return;
+    }
+    g.raf = requestAnimationFrame(step);
+  };
+  g.raf = requestAnimationFrame(step);
+}
+function swipeFinish(g, commit, target) {
+  cancelAnimationFrame(g.raf);
+  gridEl.style.transform = '';
+  document.body.classList.remove('swiping');
+  swipe = null;
+  if (!commit || !target || !groupList().some((x) => x.id === target.id)) {
+    g.peek?.remove();
+    if (g.shownId !== g.baseId) renderGroups(g.baseId);
+    return;
+  }
+  clearBmFilter();
+  S.set({ activeGroup: target.id });
+  renderGroups();
+  if (!g.peek) { renderGrid(); return; }
+  // take the tiles the peek has already drawn (and loaded) instead of rendering the group a second time: no icon blink
+  const tiles = [...g.peek.children];
+  g.peek.remove();
+  gridEl.replaceChildren(...tiles);
+  gridEl.classList.remove('search-results');
+  nav.classList.remove('searching');
+  kbApply();
+  if (selMode) selPaint();
+}
+window.addEventListener('wheel', (e) => {
+  if (e.ctrlKey || e.defaultPrevented) return;
+  if (e.target.closest?.('#groups, #settings, #adv, #folder-layer, #ctx, #selbar, dialog, input, textarea, select')) return;
+  const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerWidth : 1;
+  let dx = e.deltaX * k, dy = e.deltaY * k;
+  if (e.shiftKey && !dx && dy) { dx = dy; dy = 0; }                // mouse users: Shift + wheel switches groups sideways
+  const mouseWheel = e.shiftKey || e.deltaMode === 1;              // discrete notches: no finger inertia, one notch should already count
+  if (mouseWheel) dx *= 1.8;
+  if (swipe) {                                                     // a swipe is being dragged or has just been released
+    if (Math.abs(dy) > Math.abs(dx) * 2) {                         // turned into a vertical scroll
+      if (swipe.phase === 'drag') swipeEnd();
+      return;                                                      // let the page scroll
+    }
+    if (!dx) return;
+    e.preventDefault();
+    if (swipe.phase === 'snap') swipeResume();
+    swipeMove(dx);
+    return;
+  }
+  if (!swipeAllowed()) return;
+  if (!dx || Math.abs(dx) < Math.abs(dy) * 1.2) return;            // a vertical scroll, a pinch or a plain mouse wheel
+  e.preventDefault();
+  if (!S.anim('animGroups')) {                                     // without animations: a simple threshold switch
+    if (!plainOn) { plainOn = true; plainAcc = 0; plainDone = false; }
+    clearTimeout(plainIdle);
+    plainIdle = setTimeout(plainReset, 180);
+    if (plainDone) return;
+    plainAcc += dx;
+    if (Math.abs(plainAcc) >= 80) { plainDone = true; stepGroup(plainAcc > 0 ? 1 : -1); }
+    return;
+  }
+  swipeStart(mouseWheel);
+  swipeMove(dx);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {                        // Ctrl+Alt+Left / Right: switch groups from the keyboard
+  if (!e.ctrlKey || !e.altKey || e.shiftKey || e.metaKey || e.repeat || e.defaultPrevented) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (!groupNavAllowed()) return;
+  if (stepGroup(e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
+});
+function armSwipeHistory() {
+  if (swArmed || S.get().swipeGroups === false) return;
+  swArmed = true;
+  try {
+    const base = history.state && typeof history.state === 'object' ? history.state : {};
+    history.replaceState({ ...base, [SW_STATE]: 0 }, '');
+    history.pushState({ [SW_STATE]: 1 }, '');
+    history.pushState({ [SW_STATE]: 2 }, '');
+    swHasForward = true;
+    history.back();                                                // return to the middle entry (its popstate is ignored)
+  } catch { /* no history: the wheel swipe still works */ }
+}
+function swipeHistoryTruncated() { swHasForward = false; }         // a folder entry was pushed on top: the forward entry is gone
+function swipeRestoreForward() {
+  if (!swArmed || swHasForward || sentinel || openId || closing) return;
+  if (!history.state || history.state[SW_STATE] !== 1) return;
+  try {
+    history.pushState({ [SW_STATE]: 2 }, '');
+    swHasForward = true;
+    history.back();                                                // stay on the middle entry
+  } catch { /* ignore */ }
+}
+window.addEventListener('popstate', (e) => {
+  const idx = e.state && e.state[SW_STATE];
+  if (idx === undefined) return;
+  if (idx === 1) { swipeRestoreForward(); return; }                // the middle entry: we are back home
+  if (idx === 0) {                                                 // Back gesture: the previous group
+    if (swipeAllowed()) stepGroup(-1);
+    history.forward();
+  } else if (idx === 2) {                                          // Forward gesture: the next group
+    if (swipeAllowed()) stepGroup(1);
+    history.back();
+  }
+});
+
 /* ---------- browser "Back" while a folder is open ---------- */
 // A history entry is pushed while a folder is open, so the browser's Back (mouse side button, Alt+Left, swipe)
 // raises 'popstate' inside the page instead of leaving it; we then step back inside the folder.
 let sentinel = false, popping = false;
-const pushSentinel = () => { if (!sentinel) { history.pushState({ msdFolder: 1 }, ''); sentinel = true; } };
+const pushSentinel = () => { if (!sentinel) { swipeHistoryTruncated(); history.pushState({ msdFolder: 1 }, ''); sentinel = true; } };
 const dropSentinel = () => { if (sentinel) { sentinel = false; popping = true; history.back(); } };
 window.addEventListener('popstate', () => {
   if (popping) { popping = false; return; }                  // our own cleanup, not the user's Back
@@ -516,6 +779,7 @@ function hideFolderNow() {
   layer.hidden = true; layer.innerHTML = ''; openId = null; curId = null; navStack = []; navBusy = false; closing = false;
   document.body.style.overflow = '';
   dropSentinel();
+  swipeRestoreForward();
   if (kbActive && wasOpen) kbId = wasOpen;
   kbApply();
 }
@@ -1248,6 +1512,7 @@ function bindSettingsUI() {
     onSource: changeSource,
     onPickRoot: pickRoot,
     onGroups: () => { renderGroups(); renderGrid(); },
+    onSwipe: () => { if (S.get().swipeGroups) armSwipeHistory(); },
   });
 }
 
@@ -1953,6 +2218,7 @@ document.addEventListener('scroll', hideTip, true);
   if (!S.get().modeChosen) { await chooseMode(); updateSearch(); SettingsUI.syncControls(); }
   await M.ensureRoot(S.get());
   await refresh();
+  armSwipeHistory();
   updateStorageUI();
   scheduleSettingsUI();                         // the settings are built only now, after the page is on the screen
   DialMeta.migrate(root).catch(() => {});       // one time: icons chosen before this version are written into the titles

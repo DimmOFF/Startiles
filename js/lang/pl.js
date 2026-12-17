@@ -459,4 +459,5 @@ export default {
  "The web search uses your browser's default search engine.": "Wyszukiwanie w internecie korzysta z domyślnej wyszukiwarki przeglądarki.",
  "Search in": "Szukaj w",
  "Web": "Internet",
+ "Swipe between groups with the trackpad": "Przełączanie grup przesunięciem na touchpadzie",
 };

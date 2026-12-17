@@ -419,4 +419,5 @@ export default {
  "The web search uses your browser's default search engine.": "网页搜索使用浏览器的默认搜索引擎。",
  "Search in": "搜索范围",
  "Web": "网页",
+ "Swipe between groups with the trackpad": "轻扫触控板切换分组",
 };

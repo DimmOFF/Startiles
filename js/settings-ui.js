@@ -52,6 +52,7 @@ const DEF = {
   simpleBatchDelete: sw('Simplified animation for group deletion (Dissolve)'),
   animReflow: sw('Tile shift (after delete / move)'),
   animGroups: sw('Group switching (swipe)'),
+  swipeGroups: { ...sw('Swipe between groups with the trackpad'), after: () => hooks.onSwipe?.() },
   animFolders: sw('Folder transitions'),
   groupsMaxPx: rng('Group Bar Max Width', 300, 3000, 'px', 10),
   groupsMaxPct: rng('Group Bar Max Width (% of window)', 30, 100, '%'),
@@ -410,8 +411,8 @@ export function setStorageText(t) { document.querySelectorAll('.storage-note').f
 
 export const syncControls = () => refreshAll();
 
-export function init({ engines, onEngine, onRefreshIcons, onSource, onPickRoot, onGroups }) {
-  hooks = { onEngine, onRefreshIcons, onSource, onPickRoot, onGroups };
+export function init({ engines, onEngine, onRefreshIcons, onSource, onPickRoot, onGroups, onSwipe }) {
+  hooks = { onEngine, onRefreshIcons, onSource, onPickRoot, onGroups, onSwipe };
   engineMap = engines;
   const quick = $('#quick-body'), adv = $('#adv-body');
 
@@ -485,7 +486,7 @@ export function init({ engines, onEngine, onRefreshIcons, onSource, onPickRoot, 
     subHead('Shown on each tile'), fields('showTitles', longRow, 'showDelete'));
   const layout = el('div');
   layout.append(cols(
-    [card(CARD_ICON.groups, 'Groups Bar', 'Tabs for switching between groups.', null, fields('groupsTop', 'groupsMaxPx', 'groupsMaxPct', 'groupsSticky')),
+    [card(CARD_ICON.groups, 'Groups Bar', 'Tabs for switching between groups.', null, fields('groupsTop', 'groupsMaxPx', 'groupsMaxPct', 'groupsSticky', 'swipeGroups')),
      card(CARD_ICON.search, 'Search Field', 'The search box above the tiles.', swOf('showSearch'), searchFields),
      card(CARD_ICON.grid, 'Speed Dial Grid', 'Where the tiles start, columns and spacing.', null, fields('gridTop', 'maxColumns', 'gapX', 'gapY')),
      card(CARD_ICON.add, '+ Shortcut Button', 'The button that adds a new tile.', swOf('showAdd'), addFields),

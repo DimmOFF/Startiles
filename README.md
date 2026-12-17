@@ -37,7 +37,7 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>🗂️ Groups & folders</b><br>Switch groups with a swipe, nest folders as deep as you like, reorder everything by drag & drop.</td>
+    <td width="33%" valign="top"><b>🗂️ Groups & folders</b><br>Switch groups with a trackpad swipe, Shift+wheel, mouse Back/Forward or Ctrl+Alt+←/→; nest folders as deep as you like, reorder everything by drag & drop.</td>
     <td width="33%" valign="top"><b>🔎 Instant bookmark search</b><br>Type and the tiles of all groups and folders are filtered by title and address.</td>
     <td width="33%" valign="top"><b>🎨 Themes</b><br>Auto, Light, Dark, Midnight, Sand &ndash; or build and save your own.</td>
   </tr>
@@ -53,6 +53,7 @@
 Changes after release 1.3.80:
 
 - **Languages**: the interface is available in **English, German, Spanish, French, Russian, Ukrainian, Portuguese (Brazil), Polish, Italian, Turkish, Japanese, Simplified Chinese and Korean**. By default Startiles follows the language of the browser (English when it is not one of these); to pick another one go to *Advanced Settings → General → Language*. The name and the short description of the extension are translated too.
+- **Swipe between groups**: a horizontal trackpad swipe drags the tiles after your fingers while the neighbouring group comes in from the side, then snaps to it with a short spring; the active tab in the Groups Bar switches halfway through the slide. The mouse Back/Forward buttons (and Alt+Left/Right) work the same way, and mouse users can use `Shift` + wheel or `Ctrl+Alt+←` / `Ctrl+Alt+→`. Can be switched off in *Advanced Settings → Appearance → Layout → Groups Bar → Swipe between groups with the trackpad*.
 - **Undo after deleting**: deleting a tile, a folder or a selection shows a small bar with **Undo** (or press `Ctrl+Z` / `Cmd+Z`). The bookmarks come back at their old places, a folder with everything in it. Whether the bar is shown, where, for how long and how far from the edge is set in *Advanced Settings → Appearance → Layout → Undo Bar*.
 - **Import from other programs**: besides Startiles backups, **Import** reads bookmarks exported as **HTML** (Chrome, Edge, Firefox, Opera, Brave, Safari) and the JSON exports of other speed dial extensions (Speed Dial 2, FVD Speed Dial, YASD, `.spd` files, also Chrome's *Bookmarks* file and Firefox backups). Groups, folders and shortcuts are imported, and you choose whether to bring the tile pictures from the file or let Startiles make its own previews. See [Import from other programs](#import-from-other-programs).
 - **Reduce motion**: in *Animations → Auto* the animations are switched off when the operating system asks to reduce motion; *ON* overrides it.
@@ -101,6 +102,7 @@ On the very first start (and again after *Reset to Default → Settings*) a wind
 
 ### Browse & organise
 - **Groups bar** on top: switch groups (the tiles swipe left or right depending on the direction), drag to reorder, right-click or double-click to rename or delete, `+` to add. Many groups wrap into several rows; the maximum width is configurable.
+- **Switching groups**: a two-finger horizontal trackpad swipe drags the grid interactively and brings the neighbouring group in from the side; release and it settles with a quick spring. Mouse users can use `Shift` + wheel, the mouse Back/Forward buttons or `Ctrl+Alt+←` / `Ctrl+Alt+→`. A vertical wheel scroll still scrolls the page. Trackpad swipes can be turned off in *Groups Bar* settings.
 - **Tiles**: link tiles and folders. A folder thumbnail is a 2×2 grid of its first four tiles. Hover a tile for the edit (✎) and delete buttons.
 - **Drag & drop**: reorder tiles; drop a tile on another one to create a folder, on a folder to move it inside, on a group tab to move it to that group.
 - **Folders** open as an animated window that grows from the tile and collapses back, and can contain folders. Enter with a click or `Enter`, leave with the back arrow, `Backspace`, the mouse Back button or the browser Back. Close with a click outside, `Esc` or ×. Dragging a tile onto the dimmed area moves it out to the current group.
@@ -180,6 +182,7 @@ Uploaded images are scaled down so that their shorter side is at most 420 px (sm
 | Folder | `Backspace` | Leave the inner folder (one level back); at the top level of the folder it closes the folder |
 | Folder | `Esc` | Close the folder |
 | Settings | `Enter` / `Space` | Open Quick Settings (the focus moves into it); `Esc` closes it and returns to the gear |
+| Anywhere | `Ctrl+Alt+←` / `Ctrl+Alt+→` | Previous / next group |
 | Anywhere | `Ctrl+Z` / `Cmd+Z` | Undo the last deletion while the Undo bar is shown |
 
 The highlighted group, field and buttons get a focus ring, the highlighted tile an accent frame. Using the mouse hides the tile highlight; arrow keys do nothing while you type in a field or a dialog is open.
@@ -202,7 +205,7 @@ The highlighted group, field and buttons get a focus ring, the highlighted tile 
 | Icons & Previews | Try to fetch hi-res icons & previews; **Auto-refresh** icons & previews once a day / week / month (default) / year, refresh site icons now |
 | Language | Interface language: *Auto* (the language of the browser; English when it is not supported), English, Deutsch, Español, Français, Русский, Українська, Português (Brasil), Polski, Italiano, Türkçe, 日本語, 简体中文, 한국어. The page reloads after a change |
 | Shortcuts | The keys of the keyboard shortcuts that work in any tab (*Open Startiles in a new tab*) and the **Change shortcuts…** button, which opens the browser's shortcuts page |
-| Groups Bar | Top offset; max width in px and in % of the window |
+| Groups Bar | Top offset; max width in px and in % of the window; pin to the top; **Swipe between groups with the trackpad** (default on) |
 | Search Field | Show / hide; top offset |
 | Speed Dial Grid | Top offset, max columns, horizontal and vertical gaps |
 | + Shortcut Button | Show / hide; anchor (bottom of page / below tiles); offset |

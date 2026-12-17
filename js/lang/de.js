@@ -438,4 +438,5 @@ export default {
  "The web search uses your browser's default search engine.": "Die Websuche verwendet die Standardsuchmaschine deines Browsers.",
  "Search in": "Suchen in",
  "Web": "Web",
+ "Swipe between groups with the trackpad": "Zwischen Gruppen mit dem Trackpad wischen",
 };

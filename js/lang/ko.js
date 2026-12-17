@@ -419,4 +419,5 @@ export default {
  "The web search uses your browser's default search engine.": "웹 검색은 브라우저의 기본 검색엔진을 사용합니다.",
  "Search in": "검색 위치",
  "Web": "웹",
+ "Swipe between groups with the trackpad": "트랙패드 스와이프로 그룹 전환",
 };

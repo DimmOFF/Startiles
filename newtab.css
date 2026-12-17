@@ -49,6 +49,9 @@ body.gear-bottom #settings-btn{top:auto;bottom:var(--gear-off,12px)}
 /* grid + tiles */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,var(--tile-w));justify-content:center;column-gap:var(--gap-x);row-gap:var(--gap-y)}
 #grid{margin:var(--grid-top,80px) auto 0;padding:0 40px 120px;width:100%;max-width:var(--grid-max,none)}
+body.swiping #grid{pointer-events:none;will-change:transform}
+body.swiping #grid .tile{transition:none}
+.swipe-peek{pointer-events:none;will-change:transform}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);margin:40px 0}
 .tile{position:relative;border-radius:10px;background:var(--label);box-shadow:0 2px 10px rgba(0,0,0,var(--shadow-a));transition:transform .15s,opacity .15s}
 .tile:hover{transform:translateY(-2px)}

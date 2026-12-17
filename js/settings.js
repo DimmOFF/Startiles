@@ -6,7 +6,7 @@ export const DEFAULTS = {
   showTitles: true, showDelete: true, showAdd: true, showSearch: true,
   showBmGroup: true,                                         // Bookmarks mode: show the default "Bookmarks" group (links lying directly in the root folder)
   engine: 'default', searchSuggest: true, bgType: 'color', bgUrl: '', ratio: 1.34, tileRadius: 10, source: 'speeddial', bookmarksRootId: null, showLongTitle: true, groupsMaxPx: 1000, groupsMaxPct: 95, animDelete: true, simpleBatchDelete: true, deleteAnim: 'dust', animReflow: true, animGroups: true, animFolders: true, hiResIcons: true,
-  groupsTop: 42, groupsSticky: true, searchTop: 70, folderSize: 70, animMs: 280,
+  groupsTop: 42, groupsSticky: true, swipeGroups: true, searchTop: 70, folderSize: 70, animMs: 280,
   gearAnchor: 'top', gearSize: 50, gearOffset: 12, gearAutoHide: false, gearRadius: 150,      // settings icon: the same offset from the right edge and from the top / bottom edge
   iconAutoRefresh: true, iconRefreshEvery: 'month', pvService: 'off', pvServiceUrl: '',          // re-check site icons / page previews once a day | week | month | year
   undoShow: true, undoAnchor: 'right', undoSec: 4, undoOffset: 44,      // the Undo bar after a deletion: shown | where (right | center) | seconds | distance from the bottom (and the right) edge
